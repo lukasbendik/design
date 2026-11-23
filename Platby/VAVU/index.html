@@ -3289,6 +3289,9 @@
     body.profile-mode .sidebar, body.profile-mode .topbar, body.profile-mode .chatbot-btn { display: none; }
     body.profile-mode .app-wrapper { max-width: none; }
     body.profile-mode .main-content { margin: 0; padding: 0; width: 100%; height: 100dvh; display: block; }
+    body.profile-mode .main-content:has(> :is(#screen-profil-firma, #screen-pristupy-k-uctum, #screen-pristupy-opravneni, #screen-account-access).active) {
+      scrollbar-gutter: stable both-edges;
+    }
     .profile-screen.active { display: block; min-height: 100%; }
     .profile-wrap { width: min(100%, var(--layout-narrow-column)); margin: 0 auto; padding: var(--padding-xl) 0 var(--padding-4xl); }
     .profile-header { display: flex; justify-content: flex-end; height: 32px; }
@@ -3346,11 +3349,8 @@
     .company-avatar .icon { width: 40px; height: 40px; }
     .company-ico { margin: calc(-1 * var(--padding-sm)) 0 0; font: var(--content-body-primary); }
 
-    #screen-pristupy-k-uctum .profile-wrap { width: min(100%, calc(var(--layout-narrow-column) - var(--padding-3xl))); }
-    #screen-pristupy-k-uctum .company-header { align-items: flex-start; }
     #screen-pristupy-k-uctum .profile-row { align-items: flex-start; }
     #screen-pristupy-k-uctum .profile-row-copy { flex: 1; gap: var(--padding-xs); }
-    @media(max-width:551px) { #screen-pristupy-k-uctum .profile-wrap { width: 100%; } }
     #screen-pristupy-k-uctum .profile-caret { margin-top: var(--padding-sm); }
     .access-title { margin: 0 0 var(--padding-xl); }
     .access-card-title { margin: 0; padding: var(--padding-xl); font: var(--headings-headline-secondary); }
