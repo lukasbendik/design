@@ -20,6 +20,8 @@ Playwright v Helium ověřil cestu Přehled → Centrum KB+ → Zprávy → Deta
 
 Centrum KB+ a Zprávy používají sloupec 520 px na desktopu a shodné odsazení hlavičky. Playwright ověřil šířku a pozici křížku na 320, 390, 551, 552, 1024 a 1440 px. V krátkém okně 1024 × 450 px se s klasickým posuvníkem posouvá jen Centrum KB+. Při návratu lze na obou obrazovkách kliknout na stejné souřadnice. Porovnání jsou v `/tmp/vavu-centre-widths-qa/`.
 
+Stejný sloupec a hlavičku používá i detail zprávy. Playwright na stejných šesti šířkách ověřil průchod do detailu, stejné souřadnice křížku při návratu přes všechny tři obrazovky a pravé zarovnání tlačítka Přehled oprávnění s obsahem. Ověřen byl také přechod na oprávnění a návrat prohlížečem. Snímky všech tří obrazovek jsou v `/tmp/vavu-centre-detail-width-qa/`.
+
 ---
 
 # Nová platba – souhrn před autorizací, 23. 10. 2026
