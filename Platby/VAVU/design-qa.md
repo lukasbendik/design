@@ -10,13 +10,15 @@ final result: passed
 
 Snímky a společná porovnání jsou v `/tmp/vavu-centre-qa/`. Seznam a detail byly porovnány se zdrojem zmenšeným na polovinu. Snímky jsou v DPR 1. V seznamu je jedna nepřečtená zpráva k EUR a jedna přečtená k CZK. Detail ukazuje schválenou změnu k EUR s testovacím datem 26. 11. 2026.
 
-Typografie používá Inter a velikosti design systému. Seznam má karty široké 580 px s odsazenými oddělovači a slabším textem přečtených zpráv. Detail má centrovaný obsah, datum pod titulkem a obrysové tlačítko ve spodní liště. Barvy, pozadí, zaoblení a stín vycházejí z tokenů. Odznak používá původní ikonu banky a dynamický počet. Text zachovává formulaci z předlohy s údaji Vodáren a konkrétního účtu. Přečtené položky vznikají používáním prototypu.
+Typografie používá Inter a velikosti design systému. Seznam má odsazené oddělovače a slabší text přečtených zpráv. První porovnání zachycuje původní šířku 580 px před sjednocením s Centrem KB+. Detail má centrovaný obsah, datum pod titulkem a obrysové tlačítko ve spodní liště. Barvy, pozadí, zaoblení a stín vycházejí z tokenů. Odznak používá původní ikonu banky a dynamický počet. Text zachovává formulaci z předlohy s údaji Vodáren a konkrétního účtu. Přečtené položky vznikají používáním prototypu.
 
 První průchod našel na 320 px Centrum KB+ mimo viewport. Úprava horní lišty zpřístupnila ikonu dotykem na 320 a 390 px. Opakované porovnání potvrdilo také lehčí váhu nadpisů sekcí a kompaktnější odsazení textu v řádku. Mobilní snímky `mobile-list-{320,390}.png` a `mobile-detail-{320,390}.png` ukazují zalomení textu a dostupnou spodní akci. Po opravě bez zbývajících nálezů P0–P2.
 
 Vstup z Přehledu otevírá nabídku Centra KB+. První položka Zprávy vede do seznamu, zavření seznamu vrací do nabídky. Nastavení začne platit po jednom dokončeném podpisu. Starší žádost s jedním uloženým podpisem se dokončí při načtení.
 
 Playwright v Helium ověřil cestu Přehled → Centrum KB+ → Zprávy → Detail, návrat, přímé otevření a obnovu Centra KB+ a historii. Dále ověřil nastavení CZK a EUR jedním statutárem, absenci zprávy před dokončením, zrušení konceptu a podpisu, všechny čtyři disponenty, oddělení zpráv podle účtu a uživatele, přečtení a odznak, návrat z přehledu oprávnění, změnu na stejném účtu, starší uložený podpis, opakované načtení a reset. Snímky Centra KB+ na desktopu a na 320/390 px jsou v `/tmp/vavu-centre-entry-qa/`. Bez chyb JavaScriptu. Lokální server odpovídá 404 na výchozí favicon prohlížeče.
+
+Centrum KB+ a Zprávy používají sloupec 520 px na desktopu a shodné odsazení hlavičky. Playwright ověřil šířku a pozici křížku na 320, 390, 551, 552, 1024 a 1440 px. V krátkém okně 1024 × 450 px se s klasickým posuvníkem posouvá jen Centrum KB+. Při návratu lze na obou obrazovkách kliknout na stejné souřadnice. Porovnání jsou v `/tmp/vavu-centre-widths-qa/`.
 
 ---
 
