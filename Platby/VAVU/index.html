@@ -3311,6 +3311,56 @@
     .centrum-group h2 { font: var(--headings-headline-secondary-bold); margin: 0 var(--padding-xl); padding: var(--padding-xl) 0; border-bottom: 1px solid var(--background-divider); }
     .centrum-icon { width: 32px; height: 24px; flex: none; background: var(--interactive-primary); mask: var(--centrum-icon) center / 24px 24px no-repeat; }
     .centrum-screen .profile-row-copy { flex: 1; }
+    @media (max-width: 767px) {
+      .topbar { left: 0; z-index: 101; justify-content: space-between; gap: var(--padding-sm); }
+    }
+    @media (max-width: 551px) {
+      #topbar-user-name, #settings-trigger > span { display: none; }
+    }
+    .centrum-trigger-icon { position: relative; display: flex; }
+    #centrum-unread-badge {
+      position: absolute;
+      z-index: 1;
+      top: -5px;
+      right: -5px;
+      border-radius: var(--border-radius-full);
+      min-width: 14px;
+      height: 14px;
+      padding: 0 3px;
+      background: var(--interactive-primary);
+      color: var(--interactive-on-primary);
+      box-shadow: 0 0 0 1px var(--background-body);
+      text-align: center;
+      font: 600 10px / 14px var(--font-family);
+    }
+    .centrum-messages .profile-wrap { width: min(100%, 580px); padding-top: var(--padding-md); }
+    .centrum-messages .profile-header { margin-inline: var(--padding-md); }
+    .centrum-messages .profile-name { margin: var(--padding-md) var(--padding-xl) var(--padding-xl); }
+    .centrum-messages .profile-card { border: 1px solid var(--background-divider); }
+    .centrum-messages h2 {
+      margin: 0 0 0 var(--padding-xl);
+      padding: var(--padding-xl) var(--padding-xl) var(--padding-xl) 0;
+      border-bottom: 1px solid var(--background-divider);
+      font: var(--headings-headline-secondary);
+    }
+    .centrum-messages .profile-row-copy { gap: var(--padding-xs); }
+    .centrum-messages .profile-row { align-items: flex-start; }
+    .centrum-messages .profile-row:focus-visible { outline-offset: -3px; }
+    .centrum-messages .profile-caret { margin-top: var(--padding-xs); }
+    #centrum-unread .profile-row-copy small { color: inherit; }
+    #centrum-read .profile-row-copy { color: var(--content-tertiary); font: var(--content-body-primary); }
+    .centrum-messages-empty { margin: 0; padding: var(--padding-xl); color: var(--content-tertiary); font: var(--content-body-secondary); }
+    .centrum-message.active { display: flex; flex-direction: column; }
+    .centrum-message .profile-wrap { flex: 1; width: min(100%, var(--layout-narrow-column)); padding: var(--padding-md) var(--padding-xl) var(--padding-2xl); }
+    .centrum-message .profile-name { margin-top: var(--padding-md); }
+    .centrum-message time { display: block; margin-top: var(--padding-xs); font: var(--content-body-secondary); }
+    .centrum-message p { margin: var(--padding-xl) 0 0; font: var(--content-body-primary); overflow-wrap: anywhere; }
+    .centrum-message .access-buttonbar-inner { width: min(100%, calc(var(--layout-narrow-column) - 2 * var(--padding-xl))); }
+    .centrum-message .btn--secondary { border: 1px solid var(--content-primary); color: var(--content-primary); }
+    @media (max-width: 611px) {
+      .centrum-messages .profile-wrap { padding-inline: var(--padding-xl); }
+      .centrum-messages .profile-header, .centrum-messages .profile-name { margin-inline: 0; }
+    }
     .profile-identity { display: flex; align-items: center; flex-direction: column; gap: var(--padding-xl); margin: var(--padding-xl) 0 var(--padding-3xl); text-align: center; }
     .profile-identity .user-avatar { width: 64px; height: 64px; font-size: 24px; background: var(--background-surface-avatar); }
     .profile-name { font: var(--headings-title-tertiary); margin: 0; }
@@ -3525,7 +3575,11 @@
     <!-- 2. HORNÍ LIŠTA (TOPBAR) -->
     <header class="topbar">
       <button class="topbar-item" type="button" id="centrum-trigger" onclick="openCentrum()" aria-label="Otevřít Centrum KB+">
-        <svg class="icon" aria-hidden="true"><use href="#es-bank"></use></svg><span class="t-content-body-secondary-bold">Centrum KB+</span>
+        <span class="centrum-trigger-icon" aria-hidden="true">
+          <svg class="icon"><use href="#es-bank"></use></svg>
+          <span id="centrum-unread-badge" hidden></span>
+        </span>
+        <span class="t-content-body-secondary-bold">Centrum KB+</span>
       </button>
       <button class="topbar-item" type="button" id="profile-trigger" onclick="openProfile()" aria-label="Otevřít profil">
         <span class="user-avatar" id="avatar-letters" aria-hidden="true">FK</span>
@@ -3549,7 +3603,39 @@
       <!-- Profil uživatele: obsah odpovídá zvolenému přihlášení. -->
 <section class="screen profile-screen settings-screen" id="screen-nastaveni" aria-labelledby="settings-title"><div class="profile-wrap"><div class="profile-header"><button class="profile-close" type="button" onclick="closeSettings()" aria-label="Zavřít nastavení"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div><h1 class="profile-name" id="settings-title">Nastavení</h1><div class="settings-columns"><section class="profile-card settings-group" aria-label="Nastavení aplikace"><h2>Nastavení aplikace</h2><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/shield.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Zabezpečení aplikace a zařízení</span><small>Změna hesla, nastavení KB Klíče...</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/brush.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Vzhled</span><small>Světlý</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/devices.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Správa zařízení</span><small>Mobily a tablety s aplikacemi KB</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/accessible.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Usnadnění přístupu</span><small>Použijeme výchozí nastavení aplikace.</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section><section class="profile-card settings-group" aria-label="Nastavení služeb"><h2>Nastavení služeb</h2><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><svg class="icon" aria-hidden="true"><use href="#es-person"></use></svg><span class="profile-row-copy"><span>Osobní údaje</span><small>Vaše adresy, kontakty...</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/folder.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Šablony a příjemci</span><small>Šablony plateb a uložená čísla účtů</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><svg class="icon" aria-hidden="true"><use href="#es-send-payment"></use></svg><span class="profile-row-copy"><span>Limity plateb</span><small>Kolik peněz můžete poslat</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="goTo('nastaveni-pristupy-k-uctum')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/eye.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Přístupy k účtům</span><small>Disponenti a přístupy třetích stran</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/megaphone.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Oznámení</span><small>O čem a jak vás máme informovat</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/edit.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Přihlašování a podepisování</span><small>Změna hesla, nastavení KB Klíče</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section></div></div></section>
 <section class="screen profile-screen centrum-screen settings-access-screen" id="screen-nastaveni-pristupy-k-uctum" aria-labelledby="settings-access-title"><div class="profile-wrap"><div class="company-header"><button class="company-back" type="button" onclick="goTo('nastaveni')"><svg class="icon" aria-hidden="true"><use href="#es-caret-left"></use></svg>Zpět</button></div><h1 class="profile-name" id="settings-access-title">Přístupy k účtům</h1><div class="profile-card"><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/user-circle.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Propojené osoby</span><small>Disponentská práva k účtům a službám</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/building-store.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Propojené firmy</span><small>Firemní disponentská oprávnění</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button class="profile-row" type="button" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="settings-row-icon" style="--settings-icon: url(assets/settings/eye.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Přístupy třetích stran</span><small>Přístupy bank a platebních institucí</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></div></div></section>
-<section class="screen profile-screen centrum-screen" id="screen-centrum-kb" aria-labelledby="centrum-title"><div class="profile-wrap"><div class="profile-header"><button class="profile-close" type="button" onclick="closeCentrum()" aria-label="Zavřít Centrum KB+"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div><h1 class="profile-name" id="centrum-title">Centrum KB+</h1><div class="profile-card"><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/mail.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Zprávy</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></div><section class="centrum-group" aria-label="Podpora"><h2>Podpora</h2><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><svg class="icon" aria-hidden="true"><use href="#es-calendar"></use></svg><span class="profile-row-copy"><span>Poradci a schůzky</span><small>Nemáte žádnou schůzku</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/phone.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Kontakty</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/map-pin.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Bankomaty a pobočky</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section><section class="centrum-group" aria-label="Vyplatí se sledovat"><h2>Vyplatí se sledovat</h2><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/bulb.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Průvodce KB+</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/shield-exclamation.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Aktuální bezpečnostní hrozby</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section><section class="centrum-group" aria-label="Pomáháme společně"><h2>Pomáháme společně</h2><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/plant.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Udržitelnost v KB</span><small>Naše strategie pro lepší budoucnost</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/heart-handshake.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Nadace KB</span><small>Pomoc druhým je naše poslání</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section></div></section>
+<section class="screen profile-screen centrum-screen" id="screen-centrum-kb" aria-labelledby="centrum-title"><div class="profile-wrap"><div class="profile-header"><button class="profile-close" type="button" onclick="closeCentrum()" aria-label="Zavřít Centrum KB+"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div><h1 class="profile-name" id="centrum-title">Centrum KB+</h1><div class="profile-card"><button type="button" class="profile-row" id="centrum-messages-trigger" onclick="openCentrumPage('zpravy')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/mail.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Zprávy</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></div><section class="centrum-group" aria-label="Podpora"><h2>Podpora</h2><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><svg class="icon" aria-hidden="true"><use href="#es-calendar"></use></svg><span class="profile-row-copy"><span>Poradci a schůzky</span><small>Nemáte žádnou schůzku</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/phone.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Kontakty</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/map-pin.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Bankomaty a pobočky</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section><section class="centrum-group" aria-label="Vyplatí se sledovat"><h2>Vyplatí se sledovat</h2><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/bulb.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Průvodce KB+</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/shield-exclamation.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Aktuální bezpečnostní hrozby</span></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section><section class="centrum-group" aria-label="Pomáháme společně"><h2>Pomáháme společně</h2><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/plant.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Udržitelnost v KB</span><small>Naše strategie pro lepší budoucnost</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="showToast('Tato část není v prototypu rozpracovaná.')"><span class="centrum-icon" style="--centrum-icon: url(assets/centrum/heart-handshake.svg)" aria-hidden="true"></span><span class="profile-row-copy"><span>Nadace KB</span><small>Pomoc druhým je naše poslání</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></section></div></section>
+      <section class="screen profile-screen centrum-messages" id="screen-zpravy" aria-labelledby="centrum-messages-title">
+        <div class="profile-wrap">
+          <div class="profile-header">
+            <button class="profile-close" type="button" onclick="closeCentrumPage('centrum-kb')" aria-label="Zavřít zprávy"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button>
+          </div>
+          <h1 class="profile-name" id="centrum-messages-title" tabindex="-1">Zprávy</h1>
+          <section class="profile-card" aria-labelledby="centrum-unread-title">
+            <h2 id="centrum-unread-title">Nepřečtené</h2>
+            <div id="centrum-unread"></div>
+          </section>
+          <section class="profile-card" aria-labelledby="centrum-read-title">
+            <h2 id="centrum-read-title">Přečtené</h2>
+            <div id="centrum-read"></div>
+          </section>
+        </div>
+      </section>
+      <section class="screen profile-screen centrum-message" id="screen-zprava-opravneni" aria-labelledby="centrum-message-title">
+        <div class="profile-wrap">
+          <div class="profile-header">
+            <button class="profile-close" type="button" onclick="closeCentrumPage('zpravy')" aria-label="Zavřít detail zprávy"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button>
+          </div>
+          <h1 class="profile-name" id="centrum-message-title" tabindex="-1"></h1>
+          <time id="centrum-message-date"></time>
+          <p id="centrum-message-copy"></p>
+          <p id="centrum-message-account"></p>
+        </div>
+        <footer class="access-buttonbar" data-ds-component="CO Button Bar Bottom">
+          <div class="access-buttonbar-inner">
+            <button class="btn btn--secondary" type="button" onclick="openCentrumPage('uzivatel-opravneni-' + currentCompanyUserIndex())">Přehled oprávnění</button>
+          </div>
+        </footer>
+      </section>
       <section class="screen profile-screen" id="screen-profil" aria-labelledby="profile-name">
         <div class="profile-wrap">
           <div class="profile-header"><button class="profile-close" type="button" onclick="closeProfile()" aria-label="Zavřít profil"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div>
@@ -3761,7 +3847,7 @@ unicode: "eac3"
         <div class="profile-card"><button type="button" class="profile-row" onclick="goTo(currentUserDetailRoute(true))"><span>Oprávnění</span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button><button type="button" class="profile-row" onclick="alert('Podpisové skupiny zatím nejsou součástí prototypu.')"><span>Podpisové skupiny</span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></div>
         <div class="profile-card user-detail-actions"><button type="button" class="profile-row" onclick="openCompanyPermissions(currentUserDetailRoute())"><span>Nastavit oprávnění</span><img class="user-action-icon" src="assets/user-permissions-settings.png" width="24" height="24" alt=""></button><button type="button" class="profile-row" onclick="alert('Kopírování nastavení zatím není součástí prototypu.')"><span>Zkopírovat nastavení</span><svg class="icon user-action-icon" aria-hidden="true"><use href="#es-copy"></use></svg></button><button type="button" class="profile-row user-delete" onclick="alert('Mazání uživatelů zatím není součástí prototypu.')"><span>Smazat uživatele</span><svg class="icon user-action-icon" aria-hidden="true"><use href="#es-delete"></use></svg></button></div>
       </div></section>
-      <section class="screen profile-screen access-screen user-detail-screen" id="screen-user-permissions" aria-labelledby="user-permissions-title"><div class="profile-wrap"><div class="company-header"><button class="company-back" type="button" onclick="goTo(currentUserDetailRoute())"><svg class="icon" aria-hidden="true"><use href="#es-caret-left"></use></svg>Zpět</button></div><h1 class="access-title profile-name" id="user-permissions-title">Oprávnění</h1><p class="user-permissions-name" id="user-permissions-name"></p><div id="user-permissions-content"></div><div class="profile-card user-detail-actions"><button type="button" class="profile-row" onclick="openCompanyPermissions(currentUserDetailRoute(true))"><span>Nastavit oprávnění</span><img class="user-action-icon" src="assets/user-permissions-settings.png" width="24" height="24" alt=""></button></div></div></section>
+      <section class="screen profile-screen access-screen user-detail-screen" id="screen-user-permissions" aria-labelledby="user-permissions-title"><div class="profile-wrap"><div class="company-header"><button class="company-back" type="button" onclick="closeUserPermissions()"><svg class="icon" aria-hidden="true"><use href="#es-caret-left"></use></svg>Zpět</button></div><h1 class="access-title profile-name" id="user-permissions-title">Oprávnění</h1><p class="user-permissions-name" id="user-permissions-name"></p><div id="user-permissions-content"></div><div class="profile-card user-detail-actions"><button type="button" class="profile-row" onclick="openCompanyPermissions(currentUserDetailRoute(true))"><span>Nastavit oprávnění</span><img class="user-action-icon" src="assets/user-permissions-settings.png" width="24" height="24" alt=""></button></div></div></section>
 <section class="screen profile-screen access-screen access-users-screen account-access-screen" id="screen-account-access" aria-labelledby="account-access-title">
         <div class="profile-wrap">
           <div class="company-header"><button class="company-back" type="button" onclick="goTo('pristupy-opravneni')"><svg class="icon" aria-hidden="true"><use href="#es-caret-left"></use></svg>Zpět</button></div>
@@ -5582,7 +5668,9 @@ unicode: "ebf6"
     const PERMISSION_SIGNING_SCREENS = ['czk', 'eur'].flatMap(key => ['podpis-opravneni-uvod-' + key, 'podpis-opravneni-potvrzeni-' + key, 'podpis-opravneni-dokument-' + key, 'podpis-opravneni-vysledek-' + key]);
     const USER_DETAIL_SCREENS = [...COMPANY_USERS.map((_, index) => String(index)), 'current'].flatMap(id => ['uzivatel-' + id, 'uzivatel-opravneni-' + id]);
     const COMPANY_ACCESS_SCREENS = [...USER_DETAIL_SCREENS, ...PERMISSION_SIGNING_SCREENS, ...REVIEW_SCREENS, ...REVIEW_EDIT_SCREENS, ...AUTHORIZATION_FLOW_SCREENS, ...PERMISSION_EDITOR_SCREENS, ...PERMISSION_FLOW_SCREENS, ...COMPANY_ACCOUNT_SCREENS, 'pristupy-k-uctum', 'pristupy-opravneni', 'pristupy-uzivatele', 'pristupy-podpisova-pravidla'];
-    const SCREENS = ['nastaveni-pristupy-k-uctum', 'nastaveni', 'centrum-kb', 'vyber-subjektu', 'prehled-autorizaci', 'autorizace-davek', 'autorizace-platby', 'autorizace-tp', 'autorizace-inkasa', ...COMPANY_ACCESS_SCREENS, 'profil-firma', 'profil', 'login', 'prehled', 'sporeni-detail', 'sporeni-platby', 'extra', 'karty', 'pujcky', 'sporeni', 'investice', 'pojisteni', 'ucet-detail', 'tp-inkasa', 'tp-inkasa-s-autorizaci', 'autorizace', 'vsechny-platby', 'platba-detail', 'nova-platba', 'nova-platba-detaily', 'nova-platba-souhrn', 'platba-vysledek', 'tp-novy', 'tp-detaily', 'tp-souhrn', 'tp-vysledek', 'inkaso-nove', 'inkaso-souhrn', 'inkaso-vysledek', 'davkove-platby', 'davkove-platby-detail', 'davkove-platby-souhrn', 'davkove-platby-vysledek'];
+    const CENTRUM_SCREENS = ['centrum-kb', 'zpravy', 'zprava-opravneni-czk', 'zprava-opravneni-eur'];
+    const PERMISSION_MESSAGE_TITLE = 'Máte nové nebo změněné oprávnění ke společnosti.';
+    const SCREENS = ['nastaveni-pristupy-k-uctum', 'nastaveni', ...CENTRUM_SCREENS, 'vyber-subjektu', 'prehled-autorizaci', 'autorizace-davek', 'autorizace-platby', 'autorizace-tp', 'autorizace-inkasa', ...COMPANY_ACCESS_SCREENS, 'profil-firma', 'profil', 'login', 'prehled', 'sporeni-detail', 'sporeni-platby', 'extra', 'karty', 'pujcky', 'sporeni', 'investice', 'pojisteni', 'ucet-detail', 'tp-inkasa', 'tp-inkasa-s-autorizaci', 'autorizace', 'vsechny-platby', 'platba-detail', 'nova-platba', 'nova-platba-detaily', 'nova-platba-souhrn', 'platba-vysledek', 'tp-novy', 'tp-detaily', 'tp-souhrn', 'tp-vysledek', 'inkaso-nove', 'inkaso-souhrn', 'inkaso-vysledek', 'davkove-platby', 'davkove-platby-detail', 'davkove-platby-souhrn', 'davkove-platby-vysledek'];
     // Seznam modálních hashů
     const MODALS = ['povoleni-inkasa-modal', 'autorizace-potvrzeni-modal', 'no-items-modal', 'payment-signature-modal', 'filter-modal'];
 
@@ -6210,6 +6298,13 @@ unicode: "ebf6"
         document.querySelector('.screen.active .permission-help-trigger')?.focus({ preventScroll: true });
         return;
       }
+      const messageKey = screenId.match(/^zprava-opravneni-(czk|eur)$/)?.[1];
+      if (messageKey && !renderPermissionMessage(messageKey)) {
+        goTo('zpravy', true);
+        handleRouting();
+        return;
+      }
+
       // Skrýt všechny obrazovky
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
       
@@ -6218,7 +6313,7 @@ unicode: "ebf6"
       const authInstrument = screenId.match(/^autorizace-(detail|souhrn|vysledek)-(platby|tp|inkasa)-([A-Za-z0-9_-]+)$/);
       const activeDetail = screenId.match(/^aktivni-detail-(tp|inkasa)-([A-Za-z0-9_-]+)$/);
       const authDetail = activeDetail || (authInstrument?.[1] === 'detail' ? [authInstrument[0], authInstrument[2], authInstrument[3]] : null);
-      const targetScreenId = activeDetail ? 'auth-item-detail' : bulkRoute ? (bulkRoute[1] === 'souhrn' ? 'auth-bulk-summary' : 'auth-bulk-result') : authInstrument ? { detail: 'auth-item-detail', souhrn: 'auth-item-summary', vysledek: 'auth-item-result' }[authInstrument[1]] : /^autorizace-(platby|tp|inkasa)$/.test(screenId) ? 'autorizace' : screenId.startsWith('davka-souhrn-') ? 'davka-souhrn' : screenId.startsWith('davka-detail-') ? 'davka-detail' : screenId === 'tp-inkasa-s-autorizaci' ? 'tp-inkasa' : screenId.replace(/^kontrola-(?=nastaveni-)/, '');
+      const targetScreenId = messageKey ? 'zprava-opravneni' : activeDetail ? 'auth-item-detail' : bulkRoute ? (bulkRoute[1] === 'souhrn' ? 'auth-bulk-summary' : 'auth-bulk-result') : authInstrument ? { detail: 'auth-item-detail', souhrn: 'auth-item-summary', vysledek: 'auth-item-result' }[authInstrument[1]] : /^autorizace-(platby|tp|inkasa)$/.test(screenId) ? 'autorizace' : screenId.startsWith('davka-souhrn-') ? 'davka-souhrn' : screenId.startsWith('davka-detail-') ? 'davka-detail' : screenId === 'tp-inkasa-s-autorizaci' ? 'tp-inkasa' : screenId.replace(/^kontrola-(?=nastaveni-)/, '');
       const isPermissionFlow = PERMISSION_FLOW_SCREENS.includes(targetScreenId);
       const isPermissionEditor = PERMISSION_EDITOR_SCREENS.includes(targetScreenId);
       const isAuthorizationFlow = AUTHORIZATION_FLOW_SCREENS.includes(targetScreenId);
@@ -6294,7 +6389,20 @@ unicode: "ebf6"
       if (['platba-vysledek', 'tp-vysledek', 'inkaso-vysledek'].includes(targetScreenId)) renderCreatedInstrumentResult(targetScreenId);
       document.body.classList.toggle('authorization-hub-mode', ['vyber-subjektu', 'prehled-autorizaci', 'autorizace-davek'].includes(targetScreenId));
       if (['vyber-subjektu', 'prehled-autorizaci', 'autorizace-davek'].includes(targetScreenId)) renderAuthorizationHub(targetScreenId);
-      document.body.classList.toggle('profile-mode', ['nastaveni-pristupy-k-uctum', 'nastaveni', 'centrum-kb', 'profil', 'profil-firma', ...COMPANY_ACCESS_SCREENS].includes(targetScreenId));
+      document.body.classList.toggle('profile-mode', ['nastaveni-pristupy-k-uctum', 'nastaveni', 'profil', 'profil-firma', ...CENTRUM_SCREENS, ...COMPANY_ACCESS_SCREENS].includes(messageKey ? screenId : targetScreenId));
+      if (targetScreenId === 'zpravy') {
+        renderPermissionInbox();
+        const previousMessageKey = previousScreen.match(/^zprava-opravneni-(czk|eur)$/)?.[1];
+        const previousMessage = document.getElementById('centrum-message-' + previousMessageKey);
+        (previousMessage || document.getElementById('centrum-messages-title')).focus({ preventScroll: true });
+      }
+      if (messageKey) document.getElementById('centrum-message-title').focus({ preventScroll: true });
+      if (targetScreenId === 'centrum-kb' && previousScreen === 'zpravy') {
+        document.getElementById('centrum-messages-trigger').focus({ preventScroll: true });
+      }
+      if (CENTRUM_SCREENS.includes(previousScreen) && !document.body.classList.contains('profile-mode')) {
+        document.getElementById('centrum-trigger').focus({ preventScroll: true });
+      }
       if (userRoute) renderUserDetail(userRoute[2]);
       if (targetScreenId === 'profil-firma') renderCompanyProfile();
       if (COMPANY_ACCESS_SCREENS.includes(targetScreenId)) renderCompanyAccess();
@@ -6386,6 +6494,7 @@ unicode: "ebf6"
       document.getElementById('profile-name').textContent = name;
       document.getElementById('profile-initials').textContent = initials;
       document.getElementById('profile-trigger').setAttribute('aria-label', 'Otevřít profil: ' + name);
+      renderCentrumBadge();
     }
 
 
@@ -6480,12 +6589,12 @@ unicode: "ebf6"
       goTo(permissionContextRoute('nastaveni-opravneni-' + key));
     }
 
-    function currentPermissionSigner() {
+    function currentCompanyUserIndex() {
       return COMPANY_USERS.findIndex(user => user.name === localStorage.getItem('vavu_selected_user'));
     }
 
     function canSignPermissionChange(key) {
-      const signer = currentPermissionSigner();
+      const signer = currentCompanyUserIndex();
       const changes = permissionChangeSet(key);
       return signer >= 0 && signer < 2 && (changes.people.length > 0 || changes.authorization) && !permissionChangeSignatureState(key).signedBy.includes(signer);
     }
@@ -6500,11 +6609,9 @@ unicode: "ebf6"
       const key = permissionFlowAccount();
       if (!canSignPermissionChange(key)) return;
       const state = permissionChangeSignatureState(key);
-      state.signedBy.push(currentPermissionSigner());
+      state.signedBy.push(currentCompanyUserIndex());
+      if (state.signedBy.length === 2) applySignedPermissions(key, state.fingerprint);
       localStorage.setItem('vavu_permission_change_signatures_' + key, JSON.stringify(state));
-      if (state.signedBy.length === 2) {
-        localStorage.setItem('vavu_permission_applied_' + key, state.fingerprint);
-      }
       goTo('podpis-opravneni-vysledek-' + key);
     }
 
@@ -6517,7 +6624,7 @@ unicode: "ebf6"
       const state = permissionChangeSignatureState(key);
       const result = route === 'podpis-opravneni-vysledek-' + key;
       if (result) {
-        if (!state.signedBy.includes(currentPermissionSigner())) { goTo('souhrn-opravneni-' + key); return; }
+        if (!state.signedBy.includes(currentCompanyUserIndex())) { goTo('souhrn-opravneni-' + key); return; }
         const complete = state.signedBy.length === 2;
         document.getElementById('permission-signing-result-title').textContent = complete ? 'Změnili jste oprávnění k účtu' : 'Dokumenty jste podepsali';
         document.getElementById('permission-signing-result-copy').textContent = complete ? 'Změny platí okamžitě' : 'K dokončení změny je potřeba ještě druhý podpis. Výzva k podpisu je v KB+.';
@@ -6552,9 +6659,30 @@ unicode: "ebf6"
       goTo('podpis-opravneni-potvrzeni-' + permissionFlowAccount());
     });
 
+    function readAppliedPermissionRecord(key) {
+      try { return JSON.parse(localStorage.getItem('vavu_permission_applied_' + key)) || {}; }
+      catch (_) { return {}; }
+    }
+
+    function applySignedPermissions(key, fingerprint) {
+      const record = readAppliedPermissionRecord(key);
+      const previous = permissionAppliedSettings(key).permissions;
+      const next = JSON.parse(fingerprint);
+      const sentAt = new Date().toISOString();
+      const messages = { ...record.messages };
+      COMPANY_USERS.forEach((user, index) => {
+        const before = previous[index];
+        const after = next.permissions[index];
+        if (!user.boardMember && (before.level !== after.level || before.cash !== after.cash)) {
+          messages[index] = { sentAt, read: false };
+        }
+      });
+      // Publish the approved rights and the messages for this account together.
+      localStorage.setItem('vavu_permission_applied_' + key, JSON.stringify({ ...next, messages }));
+    }
+
     function permissionAppliedSettings(key) {
-      let value;
-      try { value = JSON.parse(localStorage.getItem('vavu_permission_applied_' + key)); } catch (_) {}
+      const value = readAppliedPermissionRecord(key);
       const permissions = COMPANY_USERS.map((_, index) => normalizePersonPermission(value?.permissions?.[index] || { level: index < 2 ? 3 : 0, cash: false }));
       // Applied rights remain the authority. A saved but unsigned proposal grants nothing.
       // Preserve the separately approved signer selection.
@@ -6908,6 +7036,11 @@ unicode: "ebf6"
       return 'uzivatel-' + (permissions ? 'opravneni-' : '') + (localStorage.getItem('vavu_detail_user') || '2');
     }
 
+    function closeUserPermissions() {
+      if (CENTRUM_SCREENS.includes(history.state?.centrumBack)) history.back();
+      else goTo(currentUserDetailRoute());
+    }
+
     function renderUserDetail(id) {
       localStorage.setItem('vavu_detail_user', id);
       const user = id === 'current' ? { name: localStorage.getItem('vavu_selected_user') || 'František Koudelka', initials: localStorage.getItem('vavu_selected_initials') || 'FK' } : COMPANY_USERS[Number(id)];
@@ -6917,11 +7050,15 @@ unicode: "ebf6"
       birth.hidden = !user.birthDate;
       birth.textContent = user.birthDate ? 'Datum narození: ' + user.birthDate : '';
       document.getElementById('user-permissions-name').textContent = user.name;
-      const accounts = Object.entries(ACCOUNT_DATA).filter(([key]) => {
-        const saved = localStorage.getItem(personPermissionStorageKey(key, Number(id)));
-        return saved !== null ? getPersonPermission(key, Number(id)).level > 0 : user.permitted;
+      const index = Number(id);
+      const ownDelegatedPermissions = index === currentCompanyUserIndex() && !user.boardMember;
+      const accounts = Object.entries(ACCOUNT_DATA).flatMap(([key, account]) => {
+        const permission = ownDelegatedPermissions
+          ? permissionAppliedSettings(key).permissions[index]
+          : getPersonPermission(key, index);
+        return permission.level > 0 ? [[key, account, permission]] : [];
       });
-      document.getElementById('user-permissions-content').innerHTML = accounts.length ? '<div class="profile-card">' + accounts.map(([key, account]) => `<button type="button" class="access-info-row access-account-row" onclick="openAccountAccess('${key}')"><span class="profile-row-copy"><span>${escapeHtml(account.name)}</span><small>${escapeHtml(account.number)}</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button>`).join('') + '</div>' : '<div class="profile-card user-permissions-empty"><img src="assets/user-permissions-empty.png" width="80" height="64" alt=""><p>Zatím nemá žádné oprávnění.</p></div>';
+      document.getElementById('user-permissions-content').innerHTML = accounts.length ? '<div class="profile-card">' + accounts.map(([key, account, permission]) => `<button type="button" class="access-info-row access-account-row" onclick="openAccountAccess('${key}')"><span class="profile-row-copy"><span>${escapeHtml(account.name)}</span><small>${escapeHtml(account.number)}</small>${ownDelegatedPermissions ? `<small>${escapeHtml(PERMISSION_LEVELS[permission.level].label)}${permission.cash ? ' · Výběr hotovosti' : ''}</small>` : ''}</span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button>`).join('') + '</div>' : '<div class="profile-card user-permissions-empty"><img src="assets/user-permissions-empty.png" width="80" height="64" alt=""><p>Zatím nemá žádné oprávnění.</p></div>';
     }
 
     function renderCompanyAccess() {
@@ -6969,12 +7106,91 @@ unicode: "ebf6"
 
     function openCentrum() {
       localStorage.setItem('vavu_centrum_return', currentScreen);
-      goTo('centrum-kb');
+      history.pushState({ centrumBack: currentScreen }, '', '#centrum-kb');
+      const user = COMPANY_USERS[currentCompanyUserIndex()];
+      if (user && !user.boardMember) history.pushState({ centrumBack: 'centrum-kb' }, '', '#zpravy');
+      handleRouting();
     }
+
+    function openCentrumPage(route) {
+      history.pushState({ centrumBack: currentScreen }, '', '#' + route);
+      handleRouting();
+    }
+
+    function closeCentrumPage(fallback) {
+      if (history.state?.centrumBack) {
+        history.back();
+      } else {
+        goTo(fallback, true);
+        handleRouting();
+      }
+    }
+
     function closeCentrum() {
       const target = localStorage.getItem('vavu_centrum_return');
-      goTo(SCREENS.includes(target) && !['centrum-kb', 'login'].includes(target) ? target : 'prehled');
-      requestAnimationFrame(() => document.getElementById('centrum-trigger').focus());
+      closeCentrumPage(SCREENS.includes(target) && ![...CENTRUM_SCREENS, 'login'].includes(target) ? target : 'prehled');
+    }
+
+    function ownPermissionMessage(record) {
+      const index = currentCompanyUserIndex();
+      if (!COMPANY_USERS[index] || COMPANY_USERS[index].boardMember) return null;
+      const message = record.messages?.[index];
+      return Number.isFinite(Date.parse(message?.sentAt)) ? message : null;
+    }
+
+    function permissionInbox() {
+      return Object.keys(ACCOUNT_DATA).flatMap(key => {
+        const message = ownPermissionMessage(readAppliedPermissionRecord(key));
+        return message ? [{ key, ...message }] : [];
+      }).sort((a, b) => b.sentAt.localeCompare(a.sentAt));
+    }
+
+    function renderCentrumBadge() {
+      const count = permissionInbox().filter(message => !message.read).length;
+      const badge = document.getElementById('centrum-unread-badge');
+      badge.hidden = count === 0;
+      badge.textContent = count || '';
+      const unread = count === 1 ? '1 nepřečtená zpráva' : count + ' nepřečtené zprávy';
+      document.getElementById('centrum-trigger').setAttribute('aria-label', 'Otevřít Centrum KB+' + (count ? ' – ' + unread : ''));
+    }
+
+    function permissionMessageCopy() {
+      return 'Máte nové nebo změněné oprávnění ke společnosti ' + COMPANY_PROFILE.name;
+    }
+
+    function renderPermissionInbox() {
+      const messages = permissionInbox();
+      for (const read of [false, true]) {
+        const target = document.getElementById(read ? 'centrum-read' : 'centrum-unread');
+        const rows = messages.filter(message => Boolean(message.read) === read).map(({ key }) =>
+          `<button id="centrum-message-${key}" type="button" class="profile-row" onclick="openCentrumPage('zprava-opravneni-${key}')">
+            <span class="profile-row-copy"><span>${PERMISSION_MESSAGE_TITLE}</span><small>${escapeHtml(permissionMessageCopy())} · ${escapeHtml(ACCOUNT_DATA[key].name)}</small></span>
+            <svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg>
+          </button>`
+        );
+        const empty = read ? 'Nemáte žádné přečtené zprávy.' : 'Nemáte žádné nepřečtené zprávy.';
+        target.innerHTML = rows.join('') || `<p class="centrum-messages-empty">${empty}</p>`;
+      }
+    }
+
+    function renderPermissionMessage(key) {
+      const record = readAppliedPermissionRecord(key);
+      const message = ownPermissionMessage(record);
+      if (!message) return false;
+      if (!message.read) {
+        message.read = true;
+        localStorage.setItem('vavu_permission_applied_' + key, JSON.stringify(record));
+        renderCentrumBadge();
+      }
+      const account = ACCOUNT_DATA[key];
+      const date = getPragueCalendarDate(new Date(message.sentAt));
+      const time = document.getElementById('centrum-message-date');
+      time.dateTime = date;
+      time.textContent = date.split('-').reverse().join('.');
+      document.getElementById('centrum-message-title').textContent = PERMISSION_MESSAGE_TITLE;
+      document.getElementById('centrum-message-copy').textContent = permissionMessageCopy();
+      document.getElementById('centrum-message-account').textContent = account.name + ' · ' + account.number;
+      return true;
     }
 
     function openProfile() {

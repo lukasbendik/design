@@ -1,3 +1,23 @@
+# Centrum KB+ – zprávy o oprávněních, 27. 11. 2026
+
+final result: passed
+
+| Obrazovka | Zdroj | Snímek z Playwrightu | Porovnání |
+| --- | --- | --- | --- |
+| Zprávy | `codex-clipboard-f52784dd-d5e0-4e33-b103-12acf88d7aa8.png`, 2048 × 1536 px | `desktop-list.png`, 1024 × 768 CSS px | `compare-list.png` |
+| Detail | `codex-clipboard-1d640a5b-472e-4e01-a03c-d96a61af9786.png`, 2080 × 1554 px | `desktop-detail.png`, 1040 × 777 CSS px | `compare-detail.png` |
+| Odznak | `codex-clipboard-258c1682-4bfc-45a0-8806-189ab762d5e1.png`, 400 × 354 px | `desktop-badge-1.png`, výřez z 1024 × 768 CSS px | `compare-badge.png` |
+
+Snímky a společná porovnání jsou v `/tmp/vavu-centre-qa/`. Seznam a detail byly porovnány se zdrojem zmenšeným na polovinu. Snímky jsou v DPR 1. V seznamu je jedna nepřečtená zpráva k EUR a jedna přečtená k CZK. Detail ukazuje schválenou změnu k EUR s testovacím datem 26. 11. 2026.
+
+Typografie používá Inter a velikosti design systému. Seznam má karty široké 580 px s odsazenými oddělovači a slabším textem přečtených zpráv. Detail má centrovaný obsah, datum pod titulkem a obrysové tlačítko ve spodní liště. Barvy, pozadí, zaoblení a stín vycházejí z tokenů. Odznak používá původní ikonu banky a dynamický počet. Text zachovává formulaci z předlohy s údaji Vodáren a konkrétního účtu. Přečtené položky vznikají používáním prototypu.
+
+První průchod našel na 320 px Centrum KB+ mimo viewport. Úprava horní lišty zpřístupnila ikonu dotykem na 320 a 390 px. Opakované porovnání potvrdilo také lehčí váhu nadpisů sekcí a kompaktnější odsazení textu v řádku. Mobilní snímky `mobile-list-{320,390}.png` a `mobile-detail-{320,390}.png` ukazují zalomení textu a dostupnou spodní akci. Po opravě bez zbývajících nálezů P0–P2.
+
+Playwright v Helium ověřil nastavení CZK a EUR, oba podpisy, zrušení konceptu a podpisu, všechny čtyři disponenty, oddělené zprávy podle účtu a uživatele, pokles odznaku při přečtení, zavření a fokus, návrat z přehledu oprávnění, obnovu detailu, historii prohlížeče a opětovnou změnu na stejném účtu. Ověřil také starší uložená oprávnění a reset. Bez chyb JavaScriptu. Lokální server odpovídá 404 na výchozí favicon prohlížeče.
+
+---
+
 # Nová platba – souhrn před autorizací, 23. 10. 2026
 
 final result: passed
