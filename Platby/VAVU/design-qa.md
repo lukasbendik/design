@@ -14,7 +14,9 @@ Typografie používá Inter a velikosti design systému. Seznam má karty širok
 
 První průchod našel na 320 px Centrum KB+ mimo viewport. Úprava horní lišty zpřístupnila ikonu dotykem na 320 a 390 px. Opakované porovnání potvrdilo také lehčí váhu nadpisů sekcí a kompaktnější odsazení textu v řádku. Mobilní snímky `mobile-list-{320,390}.png` a `mobile-detail-{320,390}.png` ukazují zalomení textu a dostupnou spodní akci. Po opravě bez zbývajících nálezů P0–P2.
 
-Playwright v Helium ověřil nastavení CZK a EUR, oba podpisy, zrušení konceptu a podpisu, všechny čtyři disponenty, oddělené zprávy podle účtu a uživatele, pokles odznaku při přečtení, zavření a fokus, návrat z přehledu oprávnění, obnovu detailu, historii prohlížeče a opětovnou změnu na stejném účtu. Ověřil také starší uložená oprávnění a reset. Bez chyb JavaScriptu. Lokální server odpovídá 404 na výchozí favicon prohlížeče.
+Vstup z Přehledu otevírá nabídku Centra KB+. První položka Zprávy vede do seznamu, zavření seznamu vrací do nabídky. Nastavení začne platit po jednom dokončeném podpisu. Starší žádost s jedním uloženým podpisem se dokončí při načtení.
+
+Playwright v Helium ověřil cestu Přehled → Centrum KB+ → Zprávy → Detail, návrat, přímé otevření a obnovu Centra KB+ a historii. Dále ověřil nastavení CZK a EUR jedním statutárem, absenci zprávy před dokončením, zrušení konceptu a podpisu, všechny čtyři disponenty, oddělení zpráv podle účtu a uživatele, přečtení a odznak, návrat z přehledu oprávnění, změnu na stejném účtu, starší uložený podpis, opakované načtení a reset. Snímky Centra KB+ na desktopu a na 320/390 px jsou v `/tmp/vavu-centre-entry-qa/`. Bez chyb JavaScriptu. Lokální server odpovídá 404 na výchozí favicon prohlížeče.
 
 ---
 

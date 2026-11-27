@@ -3505,7 +3505,6 @@
     .permission-signing-actions .btn--secondary { border: 1px solid var(--content-primary); background: transparent; color: var(--content-primary); }
     .permission-signing-actions { gap: var(--padding-xl); }
     .permission-document-row > .icon { color: var(--content-primary); }
-    #permission-pending-request small { color: var(--content-tertiary); font: var(--content-body-secondary); }
     .permission-signing-actions .btn:disabled, #permission-summary-continue:disabled { opacity: .5; cursor: default; }
     @media (max-width: 551px) { .permission-signing-actions { flex-wrap: wrap; } .permission-signing-actions .btn { flex: 1; width: auto; } }
     .review-step-number { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 2px solid var(--interactive-primary); border-radius: 50%; color: var(--interactive-primary); font: var(--content-body-secondary); margin: 3px 4px; }
@@ -3858,7 +3857,6 @@ unicode: "eac3"
             <button type="button" id="account-tab-authorization" role="tab" aria-selected="false" aria-controls="account-panel-authorization" tabindex="-1"  onclick="switchAccountAccessTab('authorization')">Autorizace</button>
             <button type="button" id="account-tab-limits" role="tab" aria-selected="false" aria-controls="account-panel-limits" tabindex="-1"  onclick="switchAccountAccessTab('limits')">Limity</button>
           </div>
-          <div class="profile-card" id="permission-pending-request" hidden><button type="button" class="profile-row" onclick="goTo('souhrn-opravneni-' + document.getElementById('screen-account-access').dataset.accountKey)"><span class="access-user-copy"><span>Změna oprávnění čeká na podpis</span><small>Zobrazit souhrn</small></span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></div>
           <div id="account-panel-permissions" role="tabpanel" aria-labelledby="account-tab-permissions"><div class="profile-card" id="account-access-users"></div></div>
           <div id="account-panel-authorization" role="tabpanel" aria-labelledby="account-tab-authorization" hidden>
             <div class="profile-card">
@@ -3939,7 +3937,7 @@ unicode: "eac3"
       </section>
       <section class="screen profile-screen access-screen access-users-screen permission-signing-screen" id="screen-permission-signing-intro" aria-labelledby="permission-signing-intro-title"><div class="profile-wrap"><div class="company-header"><button class="company-back" type="button" onclick="goTo('souhrn-opravneni-' + permissionFlowAccount())"><svg class="icon" aria-hidden="true"><use href="#es-caret-left"></use></svg>Zpět</button></div><img class="permission-signing-pencil" src="assets/permission-signing-pencil.png" width="160" height="131" alt=""><h1 class="profile-name permission-signing-heading" id="permission-signing-intro-title">Teď spolu projdeme dokumenty<br>k podpisu</h1><div class="profile-card"><div class="profile-row permission-document-row"><svg class="icon" aria-hidden="true"><use href="#es-contracts"></use></svg><span>Správa oprávněných osob.</span></div></div><p class="permission-signing-copy">Následující dokumenty spolu projdeme, aby bylo vše v pořádku i po právní stránce.</p></div><div class="access-buttonbar" data-ds-component="CO Button Bar Bottom"><div class="access-buttonbar-inner permission-signing-actions"><button class="btn btn--primary" type="button" onclick="goTo('podpis-opravneni-potvrzeni-' + permissionFlowAccount())">Pokračovat</button></div></div></section>
       <section class="screen profile-screen access-screen access-users-screen permission-signing-screen" id="screen-permission-signing-confirm" aria-labelledby="permission-signing-confirm-title"><div class="profile-wrap"><div class="company-header"><button class="company-back" type="button" onclick="goTo('podpis-opravneni-uvod-' + permissionFlowAccount())"><svg class="icon" aria-hidden="true"><use href="#es-caret-left"></use></svg>Zpět</button></div><h1 class="profile-name access-title" id="permission-signing-confirm-title">Teď už stačí jen podpis</h1><div class="profile-card"><button type="button" class="profile-row" onclick="goTo('podpis-opravneni-dokument-' + permissionFlowAccount())"><svg class="icon" aria-hidden="true"><use href="#es-contracts"></use></svg><span>Správa oprávněných osob.</span><svg class="icon profile-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button></div><p class="permission-signing-copy">Potvrzuji, že obsahu dokumentu Správa oprávněných osob rozumím a souhlasím s ním.</p></div><div class="access-buttonbar" data-ds-component="CO Button Bar Bottom"><div class="access-buttonbar-inner permission-signing-actions"><button class="btn btn--secondary" type="button" onclick="goTo('souhrn-opravneni-' + permissionFlowAccount())">Zrušit</button><button class="btn btn--primary" type="button" onclick="signPermissionChange()">Pokračovat</button></div></div></section>
-      <section class="screen profile-screen access-screen access-users-screen permission-signing-screen" id="screen-permission-signing-result" aria-labelledby="permission-signing-result-title"><div class="profile-wrap"><div class="profile-header"><button class="profile-close" type="button" onclick="closePermissionSigning()" aria-label="Zavřít výsledek podpisu"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div><img class="permission-signing-success" src="assets/permission-signing-success.png" width="144" height="106" alt=""><h1 class="profile-name permission-signing-heading" id="permission-signing-result-title"></h1><p class="permission-signing-result-copy" id="permission-signing-result-copy"></p></div><div class="access-buttonbar" data-ds-component="CO Button Bar Bottom"><div class="access-buttonbar-inner permission-signing-actions"><button class="btn btn--secondary" type="button" onclick="closePermissionSigning()">Zavřít</button></div></div></section>
+      <section class="screen profile-screen access-screen access-users-screen permission-signing-screen" id="screen-permission-signing-result" aria-labelledby="permission-signing-result-title"><div class="profile-wrap"><div class="profile-header"><button class="profile-close" type="button" onclick="closePermissionSigning()" aria-label="Zavřít výsledek podpisu"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div><img class="permission-signing-success" src="assets/permission-signing-success.png" width="144" height="106" alt=""><h1 class="profile-name permission-signing-heading" id="permission-signing-result-title">Změnili jste oprávnění k účtu</h1><p class="permission-signing-result-copy">Změny platí okamžitě</p></div><div class="access-buttonbar" data-ds-component="CO Button Bar Bottom"><div class="access-buttonbar-inner permission-signing-actions"><button class="btn btn--secondary" type="button" onclick="closePermissionSigning()">Zavřít</button></div></div></section>
       <dialog id="permission-document-dialog" class="permission-help-dialog" aria-labelledby="permission-document-title"><div class="profile-header"><button class="profile-close" type="button" onclick="goTo('podpis-opravneni-potvrzeni-' + permissionFlowAccount())" aria-label="Zavřít dokument"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div><h2 class="profile-name" id="permission-document-title">Správa oprávněných osob.</h2><div id="permission-document-content"></div></dialog>
       <dialog id="permission-help-dialog" class="permission-help-dialog" aria-labelledby="permission-help-title">
         <div class="profile-header"><button type="button" class="profile-close" onclick="closePermissionHelp()" aria-label="Zavřít Jak to funguje"><svg class="icon" aria-hidden="true"><use href="#es-close"></use></svg></button></div>
@@ -6099,6 +6097,7 @@ unicode: "ebf6"
       restoreDirectDebitValues();
       bindDirectDebitPersistence();
       document.querySelector('.login-user-list').innerHTML = COMPANY_USERS.map((user, index) => `<button class="login-user" type="button" onclick="selectLoginUser(COMPANY_USERS[${index}].name)"><svg class="login-user-icon" aria-hidden="true"><use href="#es-person"></use></svg><span>${escapeHtml(user.name)}</span><svg class="login-caret" aria-hidden="true"><use href="#es-caret-right"></use></svg></button>`).join('');
+      applyPreviouslySignedPermissions();
       renderCurrentUser();
       // Aktualizovat seznamy (inkasa a položky k autorizaci)
       renderDynamicContent();
@@ -6594,9 +6593,10 @@ unicode: "ebf6"
     }
 
     function canSignPermissionChange(key) {
-      const signer = currentCompanyUserIndex();
       const changes = permissionChangeSet(key);
-      return signer >= 0 && signer < 2 && (changes.people.length > 0 || changes.authorization) && !permissionChangeSignatureState(key).signedBy.includes(signer);
+      return Boolean(COMPANY_USERS[currentCompanyUserIndex()]?.boardMember)
+        && (changes.people.length > 0 || changes.authorization)
+        && permissionChangeSignatureState(key).signedBy.length === 0;
     }
 
     function startPermissionSigning() {
@@ -6610,7 +6610,7 @@ unicode: "ebf6"
       if (!canSignPermissionChange(key)) return;
       const state = permissionChangeSignatureState(key);
       state.signedBy.push(currentCompanyUserIndex());
-      if (state.signedBy.length === 2) applySignedPermissions(key, state.fingerprint);
+      applySignedPermissions(key, state.fingerprint);
       localStorage.setItem('vavu_permission_change_signatures_' + key, JSON.stringify(state));
       goTo('podpis-opravneni-vysledek-' + key);
     }
@@ -6625,9 +6625,6 @@ unicode: "ebf6"
       const result = route === 'podpis-opravneni-vysledek-' + key;
       if (result) {
         if (!state.signedBy.includes(currentCompanyUserIndex())) { goTo('souhrn-opravneni-' + key); return; }
-        const complete = state.signedBy.length === 2;
-        document.getElementById('permission-signing-result-title').textContent = complete ? 'Změnili jste oprávnění k účtu' : 'Dokumenty jste podepsali';
-        document.getElementById('permission-signing-result-copy').textContent = complete ? 'Změny platí okamžitě' : 'K dokončení změny je potřeba ještě druhý podpis. Výzva k podpisu je v KB+.';
       } else if (!canSignPermissionChange(key)) { goTo('souhrn-opravneni-' + key); return; }
       if (documentOpen) {
         renderPermissionSummary(key);
@@ -6679,6 +6676,18 @@ unicode: "ebf6"
       });
       // Publish the approved rights and the messages for this account together.
       localStorage.setItem('vavu_permission_applied_' + key, JSON.stringify({ ...next, messages }));
+    }
+
+    function applyPreviouslySignedPermissions() {
+      for (const key of Object.keys(ACCOUNT_DATA)) {
+        if (!localStorage.getItem('vavu_permission_change_signatures_' + key)) continue;
+        const state = permissionChangeSignatureState(key);
+        const applied = JSON.stringify(permissionAppliedSettings(key));
+        // Complete requests that had one confirmed signature under the previous flow.
+        if (state.signedBy.length === 1 && !permissionFingerprintMatches(applied, state.fingerprint)) {
+          applySignedPermissions(key, state.fingerprint);
+        }
+      }
     }
 
     function permissionAppliedSettings(key) {
@@ -6753,16 +6762,18 @@ unicode: "ebf6"
       document.getElementById('permission-summary-removed').hidden = changes.removed.length === 0;
       document.getElementById('permission-summary-removed-rows').innerHTML = changes.removed.map(index => row(index, 'Bez společného podepisování')).join('');
       document.getElementById('permission-summary-unchanged').hidden = hasChanges;
-      document.getElementById('permission-summary-signatures').hidden = !hasChanges;
       const state = permissionChangeSignatureState(key);
-      const currentUser = localStorage.getItem('vavu_selected_user');
-      const currentSigner = COMPANY_USERS.findIndex(user => user.name === currentUser);
+      const currentSigner = currentCompanyUserIndex();
+      const signed = state.signedBy.length > 0;
+      const isBoardMember = Boolean(COMPANY_USERS[currentSigner]?.boardMember);
+      const signers = signed ? state.signedBy : isBoardMember ? [currentSigner] : [];
+      document.getElementById('permission-summary-signatures').hidden = !hasChanges || signers.length === 0;
       const continueButton = document.getElementById('permission-summary-continue');
-      continueButton.disabled = !hasChanges || currentSigner < 0 || currentSigner > 1 || state.signedBy.includes(currentSigner);
-      continueButton.textContent = state.signedBy.includes(currentSigner) ? 'Podepsáno' : 'Pokračovat';
-      document.getElementById('permission-summary-signature-rows').innerHTML = COMPANY_USERS.slice(0, 2).map((user, index) => {
-        const signed = state.signedBy.includes(index);
-        const status = signed ? 'Podepsáno' : user.name === currentUser ? 'Čeká na váš podpis' : 'Čeká na podpis';
+      continueButton.disabled = !hasChanges || !isBoardMember || signed;
+      continueButton.textContent = signed ? 'Podepsáno' : 'Pokračovat';
+      document.getElementById('permission-summary-signature-rows').innerHTML = signers.map(index => {
+        const user = COMPANY_USERS[index];
+        const status = signed ? 'Podepsáno' : 'Čeká na váš podpis';
         return `<div class="access-info-row account-access-user"><span class="access-user-avatar" aria-hidden="true">${escapeHtml(user.initials)}</span><span class="access-user-copy"><span>${escapeHtml(user.name)}</span><small class="${signed ? 'signature-signed' : 'signature-waiting'}">${status}</small></span></div>`;
       }).join('');
     }
@@ -6972,8 +6983,6 @@ unicode: "ebf6"
     function renderAccountAccess(key) {
       const account = ACCOUNT_DATA[key];
       document.getElementById('screen-account-access').dataset.accountKey = key;
-      const signatureState = permissionChangeSignatureState(key);
-      document.getElementById('permission-pending-request').hidden = signatureState.signedBy.length !== 1;
       document.getElementById('account-access-description').textContent = account.name + ', ' + account.number;
       const userRow = (user, detail) => `<div class="access-info-row account-access-user"><span class="access-user-avatar" aria-hidden="true">${escapeHtml(user.initials)}</span><span class="access-user-copy"><span>${escapeHtml(user.name)}</span><small>${escapeHtml(detail)}</small></span></div>`;
       document.getElementById('account-access-users').innerHTML = COMPANY_USERS.map((user, index) => userRow(user, permissionSummary(key, index))).join('');
@@ -7106,10 +7115,7 @@ unicode: "ebf6"
 
     function openCentrum() {
       localStorage.setItem('vavu_centrum_return', currentScreen);
-      history.pushState({ centrumBack: currentScreen }, '', '#centrum-kb');
-      const user = COMPANY_USERS[currentCompanyUserIndex()];
-      if (user && !user.boardMember) history.pushState({ centrumBack: 'centrum-kb' }, '', '#zpravy');
-      handleRouting();
+      openCentrumPage('centrum-kb');
     }
 
     function openCentrumPage(route) {
