@@ -144,10 +144,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .confirm-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;z-index:20;background:var(--color-background-surface);border-top:1px solid var(--color-background-divider);display:flex;align-items:center;justify-content:space-between;padding:18px 20px calc(18px + env(safe-area-inset-bottom));font-size:18px;margin-top:auto;width:100%}
 
 @media(min-width:700px){
-  body{background:#ececec}
-  .phone{height:min(844px,calc(100dvh - 48px));margin-top:24px;overflow-y:auto;border-radius:40px;box-shadow:var(--shadow-floating)}
+  :root{--phone-edge:max(24px,calc((100dvh - 844px)/2))}
+  body{display:flex;align-items:center;justify-content:center;min-height:100dvh;background:#ececec}
+  .phone{height:min(844px,calc(100dvh - 48px));overflow-y:auto;scrollbar-width:none;border-radius:var(--radius-xl);box-shadow:var(--shadow-floating)}
+  .phone::-webkit-scrollbar{display:none}
   .screen{min-height:100%}
-  .sheet{bottom:24px;border-radius:22px}
+  .toolbar{bottom:calc(var(--phone-edge) + 18px)}
+  .confirm-bar{bottom:var(--phone-edge);border-radius:0 0 var(--radius-xl) var(--radius-xl)}
+  .sheet-wrap{top:var(--phone-edge);bottom:var(--phone-edge);left:50%;right:auto;transform:translateX(-50%);width:min(430px,100%);border-radius:var(--radius-xl);overflow:hidden}
+  .sheet{bottom:0;border-radius:22px 22px 0 0}
 }
 @media(max-width:360px){
   .navrow{gap:12px;padding:0 14px;font-size:15px}
