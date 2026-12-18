@@ -74,6 +74,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .block-summary .sub{color:var(--color-content-secondary)}
 .block-summary .sum{font-weight:500;white-space:nowrap;text-align:right}
 .clock-badge{display:flex;align-items:center;justify-content:center;color:var(--color-interactive-primary);flex:0 0 auto}
+.card-secondary{background:transparent;border:var(--border-sm) solid var(--color-background-border);box-shadow:none}
+.card-secondary .clock-badge{color:var(--color-content-secondary)}
 
 
 
@@ -175,7 +177,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         </button>
       </div>
 
-      <div class="card">
+      <div class="card card-secondary">
         <button class="navrow" id="openPending" type="button" aria-label="Zobrazit platby k vyřízení">
           <span class="clock-badge" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
