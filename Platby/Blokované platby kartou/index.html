@@ -92,6 +92,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tx-amount.blocked-amount{color:var(--color-content-secondary)}
 .tx-error{color:var(--color-attention-alert);font-size:14px}
 .tx-sub .clock-ic{display:inline-flex;vertical-align:-2px;margin-right:4px;color:var(--color-content-tertiary)}
+.date-card{padding:var(--space-8) 0 var(--space-4)}
+.date-head{font-size:17px;line-height:24px;font-weight:500;padding:var(--space-12) var(--space-16) var(--space-4)}
+.pending-content{gap:var(--space-16)}
+.pending-title{margin:0 0 var(--space-8)}
+.avatar .clock-dir{background:var(--color-content-primary);color:#fff}
+.avatar .clock-dir svg{display:block}
+.tx-status{color:var(--color-content-secondary);font-size:14px;line-height:20px;white-space:nowrap}
+.date-card .tx-amount{font-weight:400;font-size:16px}
 .hidden{display:none!important}
 .empty{padding:var(--space-24) var(--space-16);text-align:center;color:var(--color-content-secondary)}
 
@@ -269,52 +277,60 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <!-- PLATBY K VYŘÍZENÍ -->
   <section class="screen" id="screen-pending" aria-label="Platby k vyřízení">
     <header class="hdr"><button class="back" id="pendingBack" type="button" aria-label="Zpět na detail účtu"><span class="chev">‹</span> Zpět</button></header>
-    <div class="content">
-      <h1 class="t-title" style="margin:0">Platby k vyřízení</h1>
-      <h2 class="section-title">Blokované platby kartou</h2>
-      <div class="card">
+    <div class="content pending-content">
+      <h1 class="t-title pending-title">Platby k vyřízení</h1>
+      <div class="card date-card">
+        <h2 class="date-head">Dnes</h2>
         <button class="tx" type="button">
-          <span class="avatar">A<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="avatar">A<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Albert</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block">Platba kartou</span>
+            <span class="tx-status" style="display:block">Čeká na zaúčtování</span>
           </span>
           <span class="tx-amount">−842,00 Kč</span>
         </button>
         <button class="tx" type="button">
-          <span class="avatar">S<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="avatar">S<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Shell</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block">Platba kartou</span>
+            <span class="tx-status" style="display:block">Čeká na zaúčtování</span>
           </span>
           <span class="tx-amount">−1 200,00 Kč</span>
         </button>
         <button class="tx" type="button">
-          <span class="avatar">P<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="avatar">J<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
+          <span class="tx-main">
+            <span class="tx-name" style="display:block">Jan Novák</span>
+            <span class="tx-sub" style="display:block">Platba z účtu</span>
+            <span class="tx-status" style="display:block">Čeká na odeslání</span>
+          </span>
+          <span class="tx-amount">−2 500,00 Kč</span>
+        </button>
+      </div>
+      <div class="card date-card">
+        <h2 class="date-head">Včera</h2>
+        <button class="tx" type="button">
+          <span class="avatar">P<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block">Platba kartou</span>
+            <span class="tx-status" style="display:block">Čeká na zaúčtování</span>
           </span>
           <span class="tx-amount">−316,80 Kč</span>
         </button>
       </div>
-      <h2 class="section-title">Čekající odchozí platby</h2>
-      <div class="card">
+      <div class="card date-card">
+        <h2 class="date-head">19. 12.</h2>
         <button class="tx" type="button">
-          <span class="avatar">E<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="avatar">E<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Elektřina – záloha</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Odejde 19. 12.</span>
+            <span class="tx-sub" style="display:block">Trvalý příkaz</span>
+            <span class="tx-status" style="display:block">Odejde 19. 12.</span>
           </span>
           <span class="tx-amount">−1 850,00 Kč</span>
-        </button>
-        <button class="tx" type="button">
-          <span class="avatar">J<span class="dir" aria-hidden="true">↗</span></span>
-          <span class="tx-main">
-            <span class="tx-name" style="display:block">Jan Novák</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na odeslání</span>
-          </span>
-          <span class="tx-amount">−2 500,00 Kč</span>
         </button>
       </div>
     </div>
@@ -328,7 +344,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <ul>
     <li><strong>Kartička „Platby k vyřízení“</strong> pod „Detail a správa účtu“, jen nadpis bez částky a podnadpisu.</li>
     <li>Klepnutí otevře samostatnou stránku se seznamem a šipkou zpět, historie účtu se nepřefiltruje.</li>
-    <li>Na stránce jsou oddělené blokované platby kartou a čekající odchozí platby.</li>
+    <li>Na stránce jsou platby seskupené podle data v bílých kartičkách, typ rozlišuje stavový text.</li>
     <li>U transakcí v historii zůstává standardní text „Čeká na zaúčtování“ bez výrazného štítku.</li>
   </ul>
   <div class="note">
