@@ -98,7 +98,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .pending-title{margin:0 0 var(--space-8)}
 .avatar .clock-dir{background:var(--color-content-primary);color:#fff}
 .avatar .clock-dir svg{display:block}
-.tx-status{color:var(--color-content-secondary);font-size:14px;line-height:20px;white-space:nowrap}
+.tx-status{color:var(--color-content-secondary);font-size:14px;line-height:20px}
+@media (max-width:360px){.tx-sub{white-space:normal;overflow:visible;text-overflow:clip}}
 .date-card .tx-amount{font-weight:400;font-size:16px}
 .hidden{display:none!important}
 .empty{padding:var(--space-24) var(--space-16);text-align:center;color:var(--color-content-secondary)}
@@ -198,7 +199,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="avatar">A<span class="dir" aria-hidden="true">↗</span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Albert</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Částka je blokovaná</span>
           </span>
           <span class="tx-amount">−842,00 Kč</span>
         </button>
@@ -222,7 +223,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="avatar">S<span class="dir" aria-hidden="true">↗</span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Shell</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Částka je blokovaná</span>
           </span>
           <span class="tx-amount">−1 200,00 Kč</span>
         </button>
@@ -243,7 +244,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="avatar">P<span class="dir" aria-hidden="true">↗</span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Částka je blokovaná</span>
           </span>
           <span class="tx-amount">−316,80 Kč</span>
         </button>
@@ -286,7 +287,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="tx-main">
             <span class="tx-name" style="display:block">Albert</span>
             <span class="tx-sub" style="display:block">Platba kartou</span>
-            <span class="tx-status" style="display:block">Čeká na zaúčtování</span>
+            <span class="tx-status" style="display:block">Částka je blokovaná</span>
           </span>
           <span class="tx-amount">−842,00 Kč</span>
         </button>
@@ -295,7 +296,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="tx-main">
             <span class="tx-name" style="display:block">Shell</span>
             <span class="tx-sub" style="display:block">Platba kartou</span>
-            <span class="tx-status" style="display:block">Čeká na zaúčtování</span>
+            <span class="tx-status" style="display:block">Částka je blokovaná</span>
           </span>
           <span class="tx-amount">−1 200,00 Kč</span>
         </button>
@@ -304,7 +305,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="tx-main">
             <span class="tx-name" style="display:block">Jan Novák</span>
             <span class="tx-sub" style="display:block">Platba z účtu</span>
-            <span class="tx-status" style="display:block">Čeká na odeslání</span>
+            <span class="tx-status" style="display:block">Připraveno k odeslání</span>
           </span>
           <span class="tx-amount">−2 500,00 Kč</span>
         </button>
@@ -316,7 +317,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="tx-main">
             <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
             <span class="tx-sub" style="display:block">Platba kartou</span>
-            <span class="tx-status" style="display:block">Čeká na zaúčtování</span>
+            <span class="tx-status" style="display:block">Částka je blokovaná</span>
           </span>
           <span class="tx-amount">−316,80 Kč</span>
         </button>
@@ -345,7 +346,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <li><strong>Kartička „Platby k vyřízení“</strong> pod „Detail a správa účtu“, jen nadpis bez částky a podnadpisu.</li>
     <li>Klepnutí otevře samostatnou stránku se seznamem a šipkou zpět, historie účtu se nepřefiltruje.</li>
     <li>Na stránce jsou platby seskupené podle data v bílých kartičkách, typ rozlišuje stavový text.</li>
-    <li>U transakcí v historii zůstává standardní text „Čeká na zaúčtování“ bez výrazného štítku.</li>
+    <li>U transakcí v historii zůstává standardní text „Částka je blokovaná“ bez výrazného štítku.</li>
   </ul>
   <div class="note">
     <strong>Co vyzkoušet:</strong>
