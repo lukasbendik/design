@@ -64,7 +64,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .flag.eu{background:#039;color:#ffcc00;font-size:9px;display:flex;align-items:center;justify-content:center}
 
 .card{background:var(--color-background-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-panel);overflow:hidden}
-.navrow{width:100%;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);min-height:64px}
+.action-card{height:56px}
+.navrow{width:100%;height:100%;display:flex;align-items:center;gap:var(--space-16);padding:0 var(--space-16)}
 .navrow .grow{flex:1;min-width:0}
 .chev-r{color:var(--color-content-tertiary);font-size:26px;font-weight:300;line-height:1}
 .icon-red{color:var(--color-interactive-primary);flex:0 0 auto;display:flex}
@@ -169,7 +170,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <button class="chip" type="button"><span class="flag eu" aria-hidden="true">★</span>334,26 EUR</button>
         </div>
       </div>
-      <div class="card">
+      <div class="card action-card">
         <button class="navrow" type="button">
           <span class="icon-red" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></span>
           <span class="grow t-body">Detail a správa účtu</span>
@@ -177,18 +178,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         </button>
       </div>
 
-      <div class="card card-secondary">
+      <div class="card card-secondary action-card" id="pendingCard">
         <button class="navrow" id="openPending" type="button" aria-label="Zobrazit platby k vyřízení">
           <span class="clock-badge" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           </span>
-          <span class="grow t-body">Platby k vyřízení</span>
+          <span class="grow t-body" id="pendingLabel">Platby k vyřízení</span>
           <span class="chev-r" aria-hidden="true">›</span>
         </button>
       </div>
 
-      <div class="card">
-          <button class="navrow" type="button" style="min-height:56px;padding-top:12px;padding-bottom:12px">
+      <div class="card action-card">
+          <button class="navrow" type="button">
             <span class="grow t-body">Filtr</span>
             <span class="icon-red" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>
           </button>
@@ -345,7 +346,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <h1>Platby k vyřízení</h1>
   <p>Obecnější přehled plateb, které ještě nejsou dokončené: blokované platby kartou i zadané platby, které ještě neodešly.</p>
   <ul>
-    <li><strong>Kartička „Platby k vyřízení“</strong> pod „Detail a správa účtu“, jen nadpis bez částky a podnadpisu.</li>
+    <li><strong>Kartička „Platby k vyřízení“</strong> pod „Detail a správa účtu“, jen nadpis s počtem plateb v závorce, bez částky a podnadpisu; zobrazí se jen při nenulovém počtu.</li>
     <li>Klepnutí otevře samostatnou stránku se seznamem a šipkou zpět, historie účtu se nepřefiltruje.</li>
     <li>Na stránce jsou platby seskupené podle data v bílých kartičkách, typ rozlišuje stavový text.</li>
     <li>U transakcí v historii zůstává standardní text „Částka je blokovaná“ bez výrazného štítku.</li>
@@ -367,6 +368,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   function go(id,hash,push){
     showScreen(id);
     if(push) history.pushState({screen:id},'',hash);
+  }
+  var pendingCount=document.querySelectorAll('#screen-pending .tx').length;
+  var pendingCard=document.getElementById('pendingCard');
+  if(pendingCount>0){
+    document.getElementById('pendingLabel').textContent='Platby k vyřízení ('+pendingCount+')';
+    document.getElementById('openPending').setAttribute('aria-label','Zobrazit platby k vyřízení, '+pendingCount+' plateb');
+  } else {
+    pendingCard.classList.add('hidden');
   }
   document.getElementById('openPending').addEventListener('click',function(){go('screen-pending','#platby-k-vyrizeni',true);});
   document.getElementById('pendingBack').addEventListener('click',function(){
