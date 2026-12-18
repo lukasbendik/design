@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<title>Blokované platby kartou</title>
+<title>Platby k vyřízení</title>
 <style>
 :root{
   --font-family:Inter,system-ui,-apple-system,sans-serif;
@@ -76,11 +76,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .clock-badge{display:flex;align-items:center;justify-content:center;color:var(--color-interactive-primary);flex:0 0 auto}
 
 
-.active-banner{display:none;background:var(--color-content-primary);color:#fff;border-radius:var(--radius-md);padding:var(--space-16)}
-.active-banner.show{display:block}
-.active-banner .row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-12)}
-.active-banner .sub{color:#d9d9d9}
-.clear-btn{color:#fff;border:1px solid #ffffff88;border-radius:var(--radius-sm);padding:6px 10px;font-size:14px;white-space:nowrap;min-height:36px}
 
 .section-title{font-size:17px;font-weight:500;margin:var(--space-8) 0 calc(var(--space-8) * -1)}
 .tx{width:100%;display:flex;gap:var(--space-12);padding:14px var(--space-16);align-items:flex-start;position:relative}
@@ -171,17 +166,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         </button>
       </div>
 
-      <button class="block-summary" id="summaryBlocked" type="button" aria-label="Zobrazit karetní blokace">
-        <span class="clock-badge" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        </span>
-        <span class="grow">
-          <span class="t-body-bold" style="display:block">Karetní blokace</span>
-          <span class="t-secondary sub" style="display:block">3 platby čekající na zaúčtování</span>
-        </span>
-        <span class="sum">−2 358,80 Kč</span>
-        <span class="chev-r" aria-hidden="true">›</span>
-      </button>
+      <div class="card">
+        <button class="navrow" id="openPending" type="button" aria-label="Zobrazit platby k vyřízení">
+          <span class="clock-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span class="grow t-body">Platby k vyřízení</span>
+          <span class="chev-r" aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <div class="card">
           <button class="navrow" type="button" style="min-height:56px;padding-top:12px;padding-bottom:12px">
@@ -190,16 +183,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           </button>
       </div>
 
-      <div class="active-banner" id="activeBanner" role="status">
-        <div class="row">
-          <div>
-            <div class="t-body-bold">Karetní blokace</div>
-            <div class="t-secondary sub">Platby čekající na zaúčtování · 3 platby · −2 358,80 Kč</div>
-            <div class="t-secondary sub" style="margin-top:4px">Zkontrolujte si, že všechny platby poznáváte.</div>
-          </div>
-          <button class="clear-btn" id="clearFilter" type="button">Zobrazit vše ✕</button>
-        </div>
-      </div>
 
       <h2 class="section-title" data-section="today">Dnes</h2>
       <div class="card" data-section-card="today">
@@ -273,7 +256,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="tx-amount">−1 084,60 Kč</span>
         </button>
       </div>
-      <div class="card empty hidden" id="emptyState">Žádné karetní blokace.</div>
+      
     </div>
 
     <nav class="toolbar" aria-label="Rychlé akce">
@@ -283,59 +266,104 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     </nav>
   </section>
 
+  <!-- PLATBY K VYŘÍZENÍ -->
+  <section class="screen" id="screen-pending" aria-label="Platby k vyřízení">
+    <header class="hdr"><button class="back" id="pendingBack" type="button" aria-label="Zpět na detail účtu"><span class="chev">‹</span> Zpět</button></header>
+    <div class="content">
+      <h1 class="t-title" style="margin:0">Platby k vyřízení</h1>
+      <h2 class="section-title">Blokované platby kartou</h2>
+      <div class="card">
+        <button class="tx" type="button">
+          <span class="avatar">A<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="tx-main">
+            <span class="tx-name" style="display:block">Albert</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+          </span>
+          <span class="tx-amount">−842,00 Kč</span>
+        </button>
+        <button class="tx" type="button">
+          <span class="avatar">S<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="tx-main">
+            <span class="tx-name" style="display:block">Shell</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+          </span>
+          <span class="tx-amount">−1 200,00 Kč</span>
+        </button>
+        <button class="tx" type="button">
+          <span class="avatar">P<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="tx-main">
+            <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
+          </span>
+          <span class="tx-amount">−316,80 Kč</span>
+        </button>
+      </div>
+      <h2 class="section-title">Čekající odchozí platby</h2>
+      <div class="card">
+        <button class="tx" type="button">
+          <span class="avatar">E<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="tx-main">
+            <span class="tx-name" style="display:block">Elektřina – záloha</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Odejde 19. 12.</span>
+          </span>
+          <span class="tx-amount">−1 850,00 Kč</span>
+        </button>
+        <button class="tx" type="button">
+          <span class="avatar">J<span class="dir" aria-hidden="true">↗</span></span>
+          <span class="tx-main">
+            <span class="tx-name" style="display:block">Jan Novák</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na odeslání</span>
+          </span>
+          <span class="tx-amount">−2 500,00 Kč</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <aside class="side" aria-label="Vysvětlení návrhu">
-  <h1>Blokované platby kartou</h1>
-  <p>Návrh řeší stížnost, že klienti v detailu účtu na první pohled nepoznají blokované platby kartou od zaúčtovaných a chybí jim samostatný přehled karetních blokací.</p>
+  <h1>Platby k vyřízení</h1>
+  <p>Obecnější přehled plateb, které ještě nejsou dokončené: blokované platby kartou i zadané platby, které ještě neodešly.</p>
   <ul>
-    <li><strong>Kartička „Karetní blokace“</strong> pod „Detail a správa účtu“: počet a součet, klepnutí otevře přehled blokací.</li>
-    <li>U transakcí zůstává standardní text „Čeká na zaúčtování“ bez výrazného štítku.</li>
-    <li>Samostatné zobrazení blokací pro rychlou kontrolu a odhalení neznámých plateb.</li>
-    <li>Detail transakce se nemění – stav je tam už zobrazený. Návrh řeší jen přehled transakcí.</li>
+    <li><strong>Kartička „Platby k vyřízení“</strong> pod „Detail a správa účtu“, jen nadpis bez částky a podnadpisu.</li>
+    <li>Klepnutí otevře samostatnou stránku se seznamem a šipkou zpět, historie účtu se nepřefiltruje.</li>
+    <li>Na stránce jsou oddělené blokované platby kartou a čekající odchozí platby.</li>
+    <li>U transakcí v historii zůstává standardní text „Čeká na zaúčtování“ bez výrazného štítku.</li>
   </ul>
   <div class="note">
     <strong>Co vyzkoušet:</strong>
-    <p>1. Klepněte na kartičku „Karetní blokace“.<br>2. Přehled zrušte přes „Zobrazit vše“.</p>
+    <p>1. Klepněte na kartičku „Platby k vyřízení“.<br>2. Vraťte se šipkou zpět.</p>
   </div>
 </aside>
 </div>
 
 <script>
 (function(){
-  var LS_FILTER='blokovane-platby__jen-blokovane';
-  var filterOn=false;
-  try{filterOn=localStorage.getItem(LS_FILTER)==='1';}catch(e){}
-
-  function applyFilter(scroll){
-    document.querySelectorAll('.tx').forEach(function(tx){
-      tx.classList.toggle('hidden', filterOn && tx.dataset.blocked!=='1');
-    });
-    ['today','yesterday'].forEach(function(sec){
-      var card=document.querySelector('[data-section-card="'+sec+'"]');
-      var title=document.querySelector('[data-section="'+sec+'"]');
-      var visible=card.querySelectorAll('.tx:not(.hidden)').length>0;
-      card.classList.toggle('hidden',!visible);
-      title.classList.toggle('hidden',!visible);
-    });
-    var anyBlocked=document.querySelectorAll('.tx[data-blocked="1"]:not(.hidden)').length>0;
-    document.getElementById('emptyState').classList.toggle('hidden', !(filterOn && !anyBlocked));
-    document.getElementById('activeBanner').classList.toggle('show',filterOn);
-    try{localStorage.setItem(LS_FILTER,filterOn?'1':'0');}catch(e){}
-    if(scroll && filterOn){
-      /* bez scrollu – banner je hned pod filtrem */
-    }
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id);});
+    window.scrollTo(0,0);
+    var phone=document.querySelector('.phone'); if(phone) phone.scrollTop=0;
   }
-  function setFilter(on,scroll){filterOn=!!on;applyFilter(scroll);}
-
-
-  document.getElementById('summaryBlocked').addEventListener('click',function(){setFilter(true,true);});
-  document.getElementById('clearFilter').addEventListener('click',function(){setFilter(false,false);});
-
-
-  applyFilter(false);
+  function go(id,hash,push){
+    showScreen(id);
+    if(push) history.pushState({screen:id},'',hash);
+  }
+  document.getElementById('openPending').addEventListener('click',function(){go('screen-pending','#platby-k-vyrizeni',true);});
+  document.getElementById('pendingBack').addEventListener('click',function(){
+    if(history.state && history.state.screen==='screen-pending') history.back();
+    else go('screen-account','#ucet',true);
+  });
+  window.addEventListener('popstate',function(e){
+    var id=(e.state&&e.state.screen)||(location.hash==='#platby-k-vyrizeni'?'screen-pending':'screen-account');
+    showScreen(id);
+  });
   // Obnova obrazovky z URL hash při refresh
-  (function(){ history.replaceState({screen:'screen-account'},'',window.location.hash||'#ucet'); })();
+  (function(){
+    var pending=location.hash==='#platby-k-vyrizeni';
+    showScreen(pending?'screen-pending':'screen-account');
+    history.replaceState({screen:pending?'screen-pending':'screen-account'},'',pending?'#platby-k-vyrizeni':(location.hash||'#ucet'));
+  })();
 })();
 </script>
 </body>
