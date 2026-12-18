@@ -69,17 +69,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .chev-r{color:var(--color-content-tertiary);font-size:26px;font-weight:300;line-height:1}
 .icon-red{color:var(--color-interactive-primary);flex:0 0 auto;display:flex}
 
-.block-summary{width:100%;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-16);background:var(--processing-surface);border:var(--border-sm) solid var(--processing-border);border-radius:var(--radius-md);box-shadow:var(--shadow-panel)}
+.block-summary{width:100%;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--color-background-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-panel);text-align:left}
 .block-summary .grow{flex:1;min-width:0}
 .block-summary .sub{color:var(--color-content-secondary)}
 .block-summary .sum{font-weight:500;white-space:nowrap;text-align:right}
-.clock-badge{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--color-attention-processing);flex:0 0 auto}
+.clock-badge{display:flex;align-items:center;justify-content:center;color:var(--color-interactive-primary);flex:0 0 auto}
 
-.filter-row{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap}
-.filter-main{flex:1 1 150px}
-.chip-blocked{border-color:var(--processing-border);background:var(--processing-surface);color:var(--color-content-primary)}
-.chip-blocked.active{background:var(--color-content-primary);border-color:var(--color-content-primary);color:#fff}
-.chip .count{font-weight:600}
 
 .active-banner{display:none;background:var(--color-content-primary);color:#fff;border-radius:var(--radius-md);padding:var(--space-16)}
 .active-banner.show{display:block}
@@ -101,9 +96,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .tx-amount.in{color:var(--color-attention-success)}
 .tx-amount.blocked-amount{color:var(--color-content-secondary)}
 .tx-error{color:var(--color-attention-alert);font-size:14px}
-.tag{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:3px 8px;border-radius:var(--radius-sm);background:var(--processing-surface);border:1px solid var(--processing-border);color:#5c4d0e;font-size:13px;line-height:18px;font-weight:600}
-.tag svg{flex:0 0 auto}
-.tag-note{display:block;color:var(--color-content-tertiary);font-size:13px;margin-top:3px}
+.tx-sub .clock-ic{display:inline-flex;vertical-align:-2px;margin-right:4px;color:var(--color-content-tertiary)}
 .hidden{display:none!important}
 .empty{padding:var(--space-24) var(--space-16);text-align:center;color:var(--color-content-secondary)}
 
@@ -170,10 +163,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <button class="chip" type="button"><span class="flag eu" aria-hidden="true">★</span>334,26 EUR</button>
         </div>
       </div>
+      <div class="card">
+        <button class="navrow" type="button">
+          <span class="icon-red" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></span>
+          <span class="grow t-body">Detail a správa účtu</span>
+          <span class="chev-r" aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <button class="block-summary" id="summaryBlocked" type="button" aria-label="Zobrazit karetní blokace">
         <span class="clock-badge" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </span>
         <span class="grow">
           <span class="t-body-bold" style="display:block">Karetní blokace</span>
@@ -184,24 +184,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       </button>
 
       <div class="card">
-        <button class="navrow" type="button">
-          <span class="icon-red" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></span>
-          <span class="grow t-body">Detail a správa účtu</span>
-          <span class="chev-r" aria-hidden="true">›</span>
-        </button>
-      </div>
-
-      <div class="filter-row">
-        <div class="card filter-main">
           <button class="navrow" type="button" style="min-height:56px;padding-top:12px;padding-bottom:12px">
             <span class="grow t-body">Filtr</span>
             <span class="icon-red" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>
           </button>
-        </div>
-        <button class="chip chip-blocked" id="chipBlocked" type="button" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          Jen blokované <span class="count">(3)</span>
-        </button>
       </div>
 
       <div class="active-banner" id="activeBanner" role="status">
@@ -221,9 +207,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="avatar">A<span class="dir" aria-hidden="true">↗</span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Albert</span>
-            <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Blokováno</span><span class="tag-note">čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
           </span>
-          <span class="tx-amount blocked-amount">−842,00 Kč</span>
+          <span class="tx-amount">−842,00 Kč</span>
         </button>
         <button class="tx" type="button" data-blocked="0">
           <span class="avatar">T<span class="dir" aria-hidden="true">↗</span></span>
@@ -245,9 +231,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="avatar">S<span class="dir" aria-hidden="true">↗</span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Shell</span>
-            <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Blokováno</span><span class="tag-note">čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
           </span>
-          <span class="tx-amount blocked-amount">−1 200,00 Kč</span>
+          <span class="tx-amount">−1 200,00 Kč</span>
         </button>
         <button class="tx" type="button" data-blocked="0">
           <span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span class="dir err" aria-hidden="true">✕</span></span>
@@ -266,9 +252,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
           <span class="avatar">P<span class="dir" aria-hidden="true">↗</span></span>
           <span class="tx-main">
             <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
-            <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Blokováno</span><span class="tag-note">čeká na zaúčtování</span>
+            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Čeká na zaúčtování</span>
           </span>
-          <span class="tx-amount blocked-amount">−316,80 Kč</span>
+          <span class="tx-amount">−316,80 Kč</span>
         </button>
         <button class="tx" type="button" data-blocked="0">
           <span class="avatar">D<span class="dir" aria-hidden="true">↗</span></span>
@@ -303,14 +289,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <h1>Blokované platby kartou</h1>
   <p>Návrh řeší stížnost, že klienti v detailu účtu na první pohled nepoznají blokované platby kartou od zaúčtovaných a chybí jim samostatný přehled karetních blokací.</p>
   <ul>
-    <li><strong>Souhrn „Karetní blokace“</strong> pod zůstatkem: počet a součet, klepnutí otevře přehled blokací.</li>
-    <li><strong>Štítek „◷ Blokováno“</strong> přímo u transakce. Zaúčtované platby štítek nemají, seznam zůstává přehledný.</li>
-    <li><strong>Filtr „Jen blokované“</strong> pro rychlou kontrolu a odhalení neznámých plateb.</li>
+    <li><strong>Kartička „Karetní blokace“</strong> pod „Detail a správa účtu“: počet a součet, klepnutí otevře přehled blokací.</li>
+    <li>U transakcí zůstává standardní text „Čeká na zaúčtování“ bez výrazného štítku.</li>
+    <li>Samostatné zobrazení blokací pro rychlou kontrolu a odhalení neznámých plateb.</li>
     <li>Detail transakce se nemění – stav je tam už zobrazený. Návrh řeší jen přehled transakcí.</li>
   </ul>
   <div class="note">
     <strong>Co vyzkoušet:</strong>
-    <p>1. Klepněte na „Karetní blokace“ nebo chip „Jen blokované“.<br>2. Filtr zrušte přes „Zobrazit vše“.</p>
+    <p>1. Klepněte na kartičku „Karetní blokace“.<br>2. Přehled zrušte přes „Zobrazit vše“.</p>
   </div>
 </aside>
 </div>
@@ -335,9 +321,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     var anyBlocked=document.querySelectorAll('.tx[data-blocked="1"]:not(.hidden)').length>0;
     document.getElementById('emptyState').classList.toggle('hidden', !(filterOn && !anyBlocked));
     document.getElementById('activeBanner').classList.toggle('show',filterOn);
-    var chip=document.getElementById('chipBlocked');
-    chip.classList.toggle('active',filterOn);
-    chip.setAttribute('aria-pressed',filterOn?'true':'false');
     try{localStorage.setItem(LS_FILTER,filterOn?'1':'0');}catch(e){}
     if(scroll && filterOn){
       /* bez scrollu – banner je hned pod filtrem */
@@ -347,7 +330,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 
   document.getElementById('summaryBlocked').addEventListener('click',function(){setFilter(true,true);});
-  document.getElementById('chipBlocked').addEventListener('click',function(){setFilter(!filterOn,true);});
   document.getElementById('clearFilter').addEventListener('click',function(){setFilter(false,false);});
 
 
