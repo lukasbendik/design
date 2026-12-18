@@ -8,389 +8,462 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<title>Platby k vyřízení</title>
+<title>Karetní blokace</title>
 <style>
 :root{
-  --font-family:Inter,system-ui,-apple-system,sans-serif;
-  --space-2:2px;--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;
-  --pad-xl:16px;--pad-md:8px;--pad-lg:12px;--pad-sm:4px;--pad-2xl:24px;
-  --radius-sm:4px;--radius-md:8px;--radius-xl:16px;--radius-full:1024px;
-  --border-sm:1px;--border-md:2px;
-  --color-content-primary:#212121;--color-interactive-primary:#e00000;--color-content-tertiary:#717171;
-  --color-background-border:#adadad80;--color-interactive-secondary-active:#2121211f;
-  --color-attention-alert:#b53022;--color-interactive-on-primary:#fff;--color-attention-processing:#7e6d19;
-  --color-chart-in:#267c29;--color-content-secondary:#454545;--color-background-border-highlighted:#adadad;
-  --color-attention-success:#267c29;--color-content-quaternary:#adadad;--color-background-surface:#fff;
-  --color-background-body:#f8f8f8;--color-attention-success-surface:#e2f5de;--color-background-divider:#adadad80;
-  --color-attention-alert-surface:#ffede8;--color-attention-information-surface:#ededed;
-  --color-background-surface-avatar:#21212114;--color-interactive-primary-action:#be0000;
+  --font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;
+  --radius-sm:4px;--radius-md:8px;--radius-xl:16px;--radius-full:1024px;--border-sm:1px;
+  --color-content-primary:#212121;--color-content-secondary:#454545;--color-content-tertiary:#717171;
+  --color-interactive-primary:#e00000;--color-interactive-primary-action:#be0000;--color-interactive-on-primary:#fff;
+  --color-background-body:#f8f8f8;--color-background-surface:#fff;--color-background-surface-avatar:#21212114;
+  --color-background-border:#adadad80;--color-background-border-highlighted:#adadad;--color-background-divider:#adadad80;
+  --color-attention-success:#267c29;--color-attention-alert:#b53022;--color-dialog-overlay:#21212166;
   --shadow-panel:0 0 1px #2121211f,0 1px 8px #21212114,0 .4px 2px #21212105;
   --shadow-floating:0 0 1px #2121213d,0 1px 8px #21212129,0 .4px 2px #2121210a;
-  /* processing surface odvozená z attention-processing tokenu */
-  --processing-surface:#f7efc8;--processing-border:#e3d38a;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:var(--font-family);background:var(--color-background-body);color:var(--color-content-primary)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
-.t-title{font-size:32px;line-height:40px;font-weight:500}
-.t-headline{font-size:20px;line-height:28px;font-weight:500}
-.t-body{font-size:16px;line-height:24px;font-weight:400}
-.t-body-bold{font-size:16px;line-height:24px;font-weight:500}
-.t-secondary{font-size:14px;line-height:20px;font-weight:400}
-.t-secondary-bold{font-size:14px;line-height:20px;font-weight:500}
-.t-caption{font-size:12px;line-height:16px;font-weight:400}
-.t-caption-bold{font-size:12px;line-height:16px;font-weight:500}
-
-.layout{width:100%}
-.phone{width:100%;max-width:430px;margin:0 auto;background:var(--color-background-body);position:relative}
+.phone{width:100%;max-width:430px;margin:0 auto;background:var(--color-background-body);position:relative;overflow:hidden}
 .screen{display:none;flex-direction:column;min-height:100dvh}
 .screen.active{display:flex}
-.hdr{position:sticky;top:0;z-index:20;background:var(--color-background-body);height:48px;display:flex;align-items:center;padding:0 var(--space-16)}
-.back{display:flex;align-items:center;gap:2px;font-size:17px;min-height:44px}
-.back .chev{font-size:28px;line-height:1;font-weight:300;margin-top:-3px}
-.content{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--space-16);padding:var(--space-8) var(--space-16) 120px}
-.acct-head{padding:var(--space-8) 0 0}
-.acct-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-12)}
-.acct-num{color:var(--color-content-tertiary);font-size:16px;white-space:nowrap}
-.balance{font-size:40px;line-height:48px;font-weight:500;letter-spacing:-.5px;margin-top:var(--space-4)}
-.balance small{font-size:24px}
-.chips{display:flex;gap:var(--space-8);margin-top:var(--space-12);flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:var(--space-8);min-height:40px;padding:8px 14px;border:var(--border-sm) solid var(--color-background-border-highlighted);border-radius:var(--radius-md);background:var(--color-background-surface);font-size:15px;white-space:nowrap}
-.chip.active{background:var(--color-interactive-primary);border-color:var(--color-interactive-primary);color:var(--color-interactive-on-primary);font-weight:500}
-.flag{width:20px;height:20px;border-radius:50%;flex:0 0 auto;overflow:hidden;position:relative;border:1px solid #0002}
+.content{flex:1 0 auto;display:flex;flex-direction:column;padding:0 var(--space-16)}
+.card{background:var(--color-background-surface);border-radius:10px;box-shadow:var(--shadow-panel);overflow:hidden}
+.chev-r{color:var(--color-content-tertiary);font-size:28px;font-weight:300;line-height:1;flex:0 0 auto}
+.divider{height:1px;background:var(--color-background-divider);margin:0 var(--space-16)}
+
+/* ---------- Homescreen ---------- */
+.home-top{display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:10px 18px 0;height:52px}
+.top-icon{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--color-content-primary)}
+.badge{position:absolute;top:-7px;right:-9px;min-width:20px;height:20px;border-radius:50%;background:var(--color-interactive-primary);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.profile{width:36px;height:36px;border-radius:9px;object-fit:cover;display:block}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:9px 16px 3px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;height:42px;padding:0 15px;border:1px solid var(--color-background-border-highlighted);border-radius:7px;background:var(--color-background-surface);font-size:16px;display:flex;align-items:center}
+.tab.active{background:var(--color-interactive-primary);border-color:var(--color-interactive-primary);color:#fff;font-weight:500}
+.home-content{gap:14px;padding-top:14px;padding-bottom:116px}
+.tariff-group{border:1px solid var(--color-background-border);border-radius:10px;overflow:hidden;background:transparent}
+.tariff-row{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 18px 11px;font-size:17px}
+.accounts-card{background:var(--color-background-surface);border-radius:12px;box-shadow:var(--shadow-panel);overflow:hidden}
+.account{width:100%;display:block;padding:14px 18px 13px}
+.account-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.account-name{font-size:17px;line-height:24px}
+.account-num{color:var(--color-content-tertiary);font-size:16px;white-space:nowrap}
+.balance{font-size:34px;line-height:40px;font-weight:500;letter-spacing:-.4px;margin-top:5px;display:flex;align-items:center;justify-content:space-between}
+.balance .dec{font-size:21px;font-weight:500}
+.balance .cur{font-size:23px;font-weight:500}
+.curtags{display:flex;gap:8px;margin-top:11px;flex-wrap:nowrap}
+.curtag{display:inline-flex;align-items:center;gap:7px;height:37px;padding:0 11px;border:1px solid var(--color-background-border-highlighted);border-radius:7px;background:#fff;font-size:15px;white-space:nowrap}
+.flag{width:21px;height:21px;border-radius:50%;overflow:hidden;position:relative;border:1px solid #0002;flex:0 0 auto}
 .flag.cz{background:linear-gradient(to bottom,#fff 50%,#d7141a 50%)}
 .flag.cz::before{content:"";position:absolute;left:0;top:0;border-style:solid;border-width:10px 0 10px 11px;border-color:transparent transparent transparent #11457e}
-.flag.eu{background:#039;color:#ffcc00;font-size:9px;display:flex;align-items:center;justify-content:center}
+.flag.eu{background:#039;color:#ffcc00;font-size:10px;display:flex;align-items:center;justify-content:center}
+.savings{width:100%;display:block;padding:14px 18px 13px}
+.summary{border:1px solid var(--color-background-border);border-radius:10px;padding:17px 18px 15px}
+.summary-head{display:flex;justify-content:space-between;align-items:flex-start}
+.summary-title{font-size:24px;line-height:30px;font-weight:500}
+.summary-sub{font-size:17px;line-height:24px;margin-top:2px}
+.bar{height:8px;border-radius:4px;background:#d9d9d9;margin:16px 0 11px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--color-content-primary);border-radius:4px}
+.bar.green>i{background:var(--color-attention-success)}
+.sum-row{display:flex;align-items:center;gap:10px;font-size:17px;line-height:24px}
+.sum-row .grow{flex:1}
+.sum-ic{width:23px;height:23px;border-radius:50%;background:var(--color-content-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+.sum-ic.in{background:var(--color-attention-success)}
+.sum-row .amt{font-weight:500;white-space:nowrap}
+.sum-row .amt.in{color:var(--color-attention-success);font-weight:400}
+.summary .divider{margin:15px 0 12px}
+.diff{display:flex;justify-content:space-between;font-size:17px}
+.diff .amt{font-weight:400}
 
-.card{background:var(--color-background-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-panel);overflow:hidden}
-.action-card{height:56px}
-.navrow{width:100%;height:100%;display:flex;align-items:center;gap:var(--space-16);padding:0 var(--space-16)}
-.navrow .grow{flex:1;min-width:0}
-.chev-r{color:var(--color-content-tertiary);font-size:26px;font-weight:300;line-height:1}
-.icon-red{color:var(--color-interactive-primary);flex:0 0 auto;display:flex}
+/* ---------- Toolbar ---------- */
+.toolbar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;background:var(--color-interactive-primary);color:#fff;border-radius:18px;box-shadow:var(--shadow-floating);display:flex;overflow:hidden;width:min(348px,calc(100% - 64px))}
+.toolbar button{flex:1;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px 10px;font-size:13px;line-height:17px;text-align:center}
+.toolbar button:active{background:var(--color-interactive-primary-action)}
+.toolbar svg{display:block}
 
-.block-summary{width:100%;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16);background:var(--color-background-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-panel);text-align:left}
-.block-summary .grow{flex:1;min-width:0}
-.block-summary .sub{color:var(--color-content-secondary)}
-.block-summary .sum{font-weight:500;white-space:nowrap;text-align:right}
-.clock-badge{display:flex;align-items:center;justify-content:center;color:var(--color-interactive-primary);flex:0 0 auto}
-.card-secondary{background:transparent;border:var(--border-sm) solid var(--color-background-border);box-shadow:none}
-.card-secondary .clock-badge{color:var(--color-content-secondary)}
-
-
-
-.section-title{font-size:17px;font-weight:500;margin:var(--space-8) 0 calc(var(--space-8) * -1)}
-.tx{width:100%;display:flex;gap:var(--space-12);padding:14px var(--space-16);align-items:flex-start;position:relative}
-.tx + .tx::before{content:"";position:absolute;top:0;left:var(--space-16);right:var(--space-16);height:1px;background:var(--color-background-divider)}
-.avatar{width:44px;height:44px;border-radius:var(--radius-md);background:var(--color-background-surface-avatar);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;flex:0 0 auto;position:relative;color:var(--color-content-secondary)}
-.avatar .dir{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--color-content-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff}
+/* ---------- Header / detail účtu ---------- */
+.hdr{position:sticky;top:0;z-index:20;background:var(--color-background-body);height:48px;display:flex;align-items:center;padding:0 var(--space-16);flex:0 0 auto}
+.back{display:flex;align-items:center;gap:1px;font-size:17px;min-height:44px}
+.back .chev{font-size:29px;line-height:1;font-weight:300;margin-top:-3px}
+.hdr-title{position:absolute;left:0;right:0;text-align:center;font-size:16px;pointer-events:none}
+.acct-content{gap:16px;padding-top:22px;padding-bottom:118px}
+.acct-head{padding:0 2px}
+.acct-balance{font-size:37px;line-height:44px;font-weight:500;letter-spacing:-.4px;margin-top:7px}
+.acct-balance .dec{font-size:22px}
+.acct-balance .cur{font-size:24px}
+.action-card{height:62px;flex:0 0 auto}
+.navrow{width:100%;height:100%;display:flex;align-items:center;gap:16px;padding:0 18px;font-size:17px}
+.navrow .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-red{color:var(--color-interactive-primary);display:flex;flex:0 0 auto}
+.section-title{font-size:17px;line-height:24px;font-weight:400;margin:10px 0 -7px}
+.tx{width:100%;display:flex;gap:12px;padding:15px 18px;align-items:flex-start;position:relative}
+.tx + .tx::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--color-background-divider)}
+.avatar{width:38px;height:38px;border-radius:8px;background:var(--color-background-surface-avatar);display:flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative;color:var(--color-content-secondary)}
+.avatar .dir{position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:var(--color-content-primary);color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .avatar .dir.in{background:var(--color-attention-success)}
 .avatar .dir.err{background:var(--color-interactive-primary)}
 .tx-main{flex:1;min-width:0}
-.tx-name{font-size:17px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx-sub{color:var(--color-content-tertiary);font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx-amount{font-size:17px;line-height:24px;font-weight:500;white-space:nowrap;text-align:right;padding-top:1px}
+.tx-name{display:block;font-size:17px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-sub{display:block;color:var(--color-content-tertiary);font-size:14.5px;letter-spacing:-.2px;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-status{display:block;white-space:nowrap;font-size:15px;line-height:21px;margin-top:1px}
+.tx-error{display:block;white-space:nowrap;color:var(--color-attention-alert);font-size:15px;line-height:21px}
+.tx-amount{font-size:16.5px;letter-spacing:-.2px;line-height:24px;white-space:nowrap;text-align:right;padding-top:1px}
 .tx-amount.in{color:var(--color-attention-success)}
-.tx-amount.blocked-amount{color:var(--color-content-secondary)}
-.tx-error{color:var(--color-attention-alert);font-size:14px}
-.tx-sub .clock-ic{display:inline-flex;vertical-align:-2px;margin-right:4px;color:var(--color-content-tertiary)}
-.date-card{padding:0}
-.pending-content{gap:var(--space-16)}
-.pending-title{margin:0 0 var(--space-8)}
-.avatar .clock-dir{background:var(--color-content-primary);color:#fff}
-.avatar .clock-dir svg{display:block}
-.tx-status{color:var(--color-content-secondary);font-size:14px;line-height:20px}
-@media (max-width:360px){.tx-sub{white-space:normal;overflow:visible;text-overflow:clip}}
-.date-card .tx-amount{font-weight:400;font-size:16px}
-.hidden{display:none!important}
-.empty{padding:var(--space-24) var(--space-16);text-align:center;color:var(--color-content-secondary)}
 
-.toolbar{position:sticky;bottom:16px;z-index:20;align-self:center;margin-top:auto;background:var(--color-interactive-primary);color:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-floating);display:flex;overflow:hidden;max-width:calc(100% - 32px)}
-.toolbar button{color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 18px 9px;font-size:13px;min-width:104px}
-.toolbar button:active{background:var(--color-interactive-primary-action)}
+/* ---------- Bottom sheet ---------- */
+.sheet-wrap{display:none;position:fixed;inset:0;z-index:50}
+.sheet-wrap.open{display:block}
+.sheet-overlay{position:absolute;inset:0;background:rgba(0,0,0,.38)}
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:#fbfbfb;border-radius:22px 22px 0 0;padding:10px 0 18px;box-shadow:var(--shadow-floating);animation:sheetUp .22s ease-out}
+@keyframes sheetUp{from{transform:translate(-50%,24px);opacity:.6}to{transform:translate(-50%,0);opacity:1}}
+.sheet-handle{width:44px;height:5px;border-radius:3px;background:#cfcfcf;margin:2px auto 13px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px 8px}
+.sheet-title{font-size:18px;font-weight:500}
+.sheet-close{width:36px;height:36px;border-radius:50%;background:#a8a8a8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
+.sheet-row{width:100%;display:flex;align-items:center;gap:18px;padding:16px 20px;font-size:18px;position:relative}
+.sheet-row + .sheet-row::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--color-background-divider)}
+.sheet-row .grow{flex:1}
 
-/* detail */
-.detail-hero{padding:var(--space-8) 0 0}
-.detail-amount{font-size:40px;line-height:48px;font-weight:500}
-.status-card{background:var(--processing-surface);border:1px solid var(--processing-border);border-radius:var(--radius-md);padding:var(--space-16)}
-.status-card p{margin:var(--space-8) 0 0;color:var(--color-content-secondary)}
-.timeline{display:flex;align-items:flex-start;margin-top:var(--space-16)}
-.step{flex:1;text-align:center;position:relative;padding:0 2px}
-.step::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:#d8c97e;z-index:0}
-.step:first-child::before{display:none}
-.step .dot{width:24px;height:24px;border-radius:50%;margin:0 auto;background:#fff;border:2px solid #d8c97e;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--color-attention-processing);font-weight:700}
-.step.done .dot{background:var(--color-attention-processing);border-color:var(--color-attention-processing);color:#fff}
-.step.current .dot{border-color:var(--color-attention-processing);box-shadow:0 0 0 4px #7e6d1922}
-.step .lbl{font-size:12px;line-height:16px;margin-top:6px;color:var(--color-content-secondary)}
-.step.current .lbl{font-weight:600;color:var(--color-content-primary)}
-.info-card{padding:var(--space-16)}
-.info-card p{margin:var(--space-8) 0 0;color:var(--color-content-secondary)}
-.kv{display:flex;justify-content:space-between;gap:var(--space-16);padding:12px 0;position:relative}
-.kv + .kv::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--color-background-divider)}
-.kv .k{color:var(--color-content-tertiary)}
-.kv .v{text-align:right;font-weight:500}
-.btn-primary{width:100%;height:48px;border-radius:var(--radius-md);background:var(--color-interactive-primary);color:#fff;font-weight:500;font-size:16px;text-align:center}
-.btn-secondary{width:100%;height:48px;border-radius:var(--radius-md);border:1px solid var(--color-background-border-highlighted);background:var(--color-background-surface);font-weight:500;font-size:16px;text-align:center}
+/* ---------- Karetní blokace / detail ---------- */
+.page-title{font-size:34px;line-height:42px;font-weight:500;letter-spacing:-.4px;margin:10px 0 4px}
+.blocks-content{gap:16px;padding-top:8px;padding-bottom:40px}
+.detail-content{gap:16px;padding-top:12px;padding-bottom:96px}
+.hero{padding:22px 20px 19px;text-align:center}
+.hero-avatar{width:78px;height:78px;border-radius:14px;background:var(--color-background-surface-avatar);margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative;color:var(--color-content-secondary)}
+.hero-avatar .dir{position:absolute;right:-13px;bottom:-13px;width:38px;height:38px;border-radius:50%;background:var(--color-content-primary);color:#fff;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.hero-name{font-size:31px;line-height:38px;font-weight:500;margin-top:21px}
+.hero-amount{font-size:36px;line-height:43px;font-weight:500;letter-spacing:-.4px;margin-top:4px}
+.hero-date{font-size:17px;line-height:24px;margin-top:7px}
+.info-row{padding:12px 20px 10px;position:relative}
+.info-row + .info-row::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--color-background-divider)}
+.info-label{font-size:14px;line-height:20px}
+.info-value{font-size:18px;line-height:25px;margin-top:2px}
+.confirm-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;z-index:20;background:var(--color-background-surface);border-top:1px solid var(--color-background-divider);display:flex;align-items:center;justify-content:space-between;padding:18px 20px calc(18px + env(safe-area-inset-bottom));font-size:18px;margin-top:auto;width:100%}
 
-.side{display:none}
-@media(min-width:900px){
+@media(min-width:700px){
   body{background:#ececec}
-  .layout{display:flex;justify-content:center;align-items:flex-start;gap:32px;padding:24px}
-  .phone{margin:0;height:min(844px,calc(100dvh - 48px));overflow-y:auto;border-radius:40px;box-shadow:var(--shadow-floating);flex:0 0 430px}
+  .phone{height:min(844px,calc(100dvh - 48px));margin-top:24px;overflow-y:auto;border-radius:40px;box-shadow:var(--shadow-floating)}
   .screen{min-height:100%}
-  .side{display:block;width:340px;padding-top:24px}
-  .side h1{font-size:24px;line-height:32px;margin:0 0 12px;font-weight:600}
-  .side p,.side li{color:var(--color-content-secondary);font-size:15px;line-height:22px}
-  .side ul{padding-left:20px}
-  .side .note{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-panel);padding:16px;margin-top:16px}
+  .sheet{bottom:24px;border-radius:22px}
 }
 @media(max-width:360px){
-  .balance,.detail-amount{font-size:34px;line-height:42px}
-  .toolbar button{min-width:92px;padding-left:12px;padding-right:12px}
-  .tx{padding-left:12px;padding-right:12px;gap:10px}
+  .navrow{gap:12px;padding:0 14px;font-size:15px}
+  .toolbar button{font-size:12px}
+  .balance{font-size:31px}.acct-balance{font-size:33px}.hero-amount{font-size:33px}
+  .tx{padding-left:14px;padding-right:14px;gap:11px}
+  .tx-name,.tx-amount{font-size:16px}.tx-sub{font-size:14px}
+  .account-num{font-size:14px}
+  .tab{padding:0 13px;font-size:16px}
 }
 </style>
 </head>
 <body>
-<div class="layout">
 <main class="phone">
 
-  <!-- DETAIL ÚČTU -->
-  <section class="screen active" id="screen-account" aria-label="Detail účtu">
-    <header class="hdr"><button class="back" type="button" aria-label="Zpět"><span class="chev">‹</span> Zpět</button></header>
-    <div class="content">
-      <div class="acct-head">
-        <div class="acct-row"><div class="t-body">Běžný účet</div><div class="acct-num">122000/0100</div></div>
-        <div class="balance">18 063<small>,38 Kč</small></div>
-        <div class="chips" aria-label="Měna">
-          <button class="chip active" type="button">Vše</button>
-          <button class="chip" type="button"><span class="flag cz" aria-hidden="true"></span>40 000,00 Kč</button>
-          <button class="chip" type="button"><span class="flag eu" aria-hidden="true">★</span>334,26 EUR</button>
+  <!-- 1. HOMESCREEN -->
+  <section class="screen" id="screen-home" aria-label="Přehled">
+    <div class="home-top">
+      <button class="top-icon" type="button" aria-label="Klíč">
+        <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l3 3M13.8 9.2l2.4 2.4"/></svg>
+        <span class="badge">1</span>
+      </button>
+      <button class="top-icon" type="button" aria-label="Banka">
+        <svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9.5 12 4l9 5.5M4 20h16M6 20v-7M10 20v-7M14 20v-7M18 20v-7"/></svg>
+        <span class="badge">1</span>
+      </button>
+      <img class="profile" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAB0AHQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxT4geMdc15QNZvftU56kLiuU1RY4dMQRn5n7Va1Bc3zP94N0qtLZPO67ido7VCp3Vy3OzKumwSYC+verz3EVugiQ4bufSnmMQBVXqRyfSs+S2Dli0mGNZz1di4aK4TN57kIw8w96qzmGFfLQ5c/ePrVuOxRUH70bm7Uy9054ovMZQM9OaFYHcr28xRti/NmpBbKqlpJOO4xU9tHbsisibZF/WmzXmf3f2bAHU560MaXcrzJGhzBKTn/ZqOJY2I3HmrjTPJFshgwO9QfZ5pmC7MGhA0R3AEYBBz6GofOVWDMuW9av3cEawopHzjr7VSkiVGO4Zz0poTTR0/gvxDc6RqMd0o3JkBx6ivpLw54jvrW2t9S0O8EZIyp25+or5PtP3eBnKnt6V7L8FdSM+m3OnSSblt8eXn3rzsbTsvaR3R14ed3yM+l9J+NFxFYRpf6X59wB8778Zorxu41GOKUxleRRXEsfXStc6HhKb6HhiIGPIqdYh0ApREMjmrMSBfevpjxDmdbmKXrKOMVjzzSl8hjWnr2W1aTipNP0aWch2U4PQVytqL1OqMXKyRiwSyLJkk5PetmGGeVU3ZO7oc1tx6HbeX5ccBkk9OmK0dM0GQsscKM0zHpj7tQ60TdYWZzz2k6MB5f3umK6Hwz4NvdVmB8ghO5Nei+HfBdvBDHLcjzpOpUiu0srNIINsUQX0AFYyrdjrp4S3xHnx+HlrBaNiMNLjrXF3/huS0lfy4yHHQ4zXu8+/gkViXtkrXBlTaH/iGOtY+1aZ0vDQaPB10W7e6JmiZ2XtjGap6jZCK6Hmx7c/w+le6XltGTho1B9cV5/48sV84TIB+VbQqts46+HUI6HAXcCCXgYX+Vdr8HJltPEXkytxL0/AVx00oiu2jc4U96veGZZYdYSSJjv524+la1Y89No44S5ZpnvFzBHLMzhlwfeivI5PEOuwuY9znBoryfqcjv8ArCK8a881ZjGBzUCccnpVyyt5LmTYg4r6XRK7PD16HNa2qpqXmEdTXaeGIEe0jYgHNcv45sHtJoWwct1rqfA7ltOjHevPrNNXR6OETUrM62ztYQVHlrg+1dFp8FvGoCRqPwrDtd2Rx0rX0/Jb5hjNcLbPdgk0dBY7CT0+WtqHySiuAAewrnLLarE5xV2G6CDhj7cVSZEo3JtYVQAQBWC4yxxWnqLs65wayJGycbcVEty4rQzr7CqRnJrhPGFwiROCeQOK7a+YAsOlcZ4t0s3lu0i9h0q6T1ObERvHQ8o1KV5W3E55roPhpbvd+I7VANxXP48Vz12my5cY6HGK7f4OWUq6+moyKyRR9CRwc13VXy02eNCLlUsjoNY8uG/kjkt/mHXiivRLvSbW7nM7opLd8UV5iqxsdrizx1I9xCn1ruNA02KO3EiAciuQCc5FdDoesfZo/Km6ete1iYSlC0TzKEoxneRH8QNJNz4duLxFy0BH6msLQ9QTT7W3JQ4I5NddfajFqGiX1rCctgHGKw/D9lHc6SsgjDOucCuCN4w5ZHqfHJTibWkeJ7CQgTgoD3Irq9OvbSXa0EquPTNeYXOm31zYPtl2S5wkYXrz61raH4curKx89rp47sjO3rtodJNXTN4V5xlZo9QSa3bgjBp0V1DAAzbcD1Nc34Tkmv7Y/aGw69T61Bq9vc3jm2Rz5fqKytZnVz6HUTavYzg/v0z3GawtT1qzibarZz3FcfN4bZLK5uLW7cXSY2x5PzetVdPi1KGIyXNuXAOACa0VNNXOd1pKfLY6G8vbec/unLN3GKSdVNtgjqpq1p2nxzR+aU2HGarXJAikQfwg1lpfQ0bbWp5BqVl5/iJ7aJNxdxgCvbdCsIrbSbO2jiCKynK45FcL8P8ARDqfiCa9lyscTfKSK9YaCKJHBkDSQAYOOua2rSu0jPAUrXm+o6yOLdQe1FOthiEUV5rWplN+87HkGynbcVMBQVyK+pPALnhySNL1opMBZFIJ/CrmgQi2JiJ4DHH4msdVKncpwRWvo7PKFduveuDFxt7x6uXT5nyM3hZojBosbeuMU3UrgwWJCD534B9K0rAAR/N6Vl+JGQKiJ8zt+lcMW7nszglEm8MRyRWBde+c1JbSyLclyeKs6W6Q6MYwvzYqjDcoJGVl4B5pNsrlVkmX20wSHz42yDzinG0yQpUYHbFadqbOSJBHJtHarNxbCCIuGDZ6Gmm2LkiZU37uIqihTjkVy13JiV93auhvHZQ2Dk965bVXxI2Op60RWplVlym34EgBtpnWIYlPBHbFal1GSrsZMySEZ/Cs/RdT03RPDKXdzcpEACWz1Nc1pvj7TtV1KaZHAt4Twx70pqVm0hKrGlC19WeiQgrGox2orgJvinpMchQDOOKKyVKfY89zjfcxQM08AUxRxT6+jPGFxVvSXaFl4yrGqi571d09huKHqSNtYYiPNA6cHPkqI6N7zy4wACKxdTnkZxLH8208j1rokitbmzjkYgNjDVy+qTSadqKRCLzYJD97+7XmQWp785ykvI6iz1nTW0dofLJlIGG9KzTMxYqkGN3Vqu6bZvPDujsUZePm3gVoXlhdwRMrWaIFAyfMFFkg9s7ble1dWtxGflI+6c1ajvZCoglOfQ+tYFzPObpba2i3P/EQfu1sWNrJuHm8kD71KSSH7SRFqEhOccZ6VzepKwjd2610t2F3kn8Kx7+Mv8h6YJNOJz1G2yl4t+G954r+Hltqukys17Zhma3B/wBYM14noVneyXxsQjq5baVx3FfX/wADJftGl3EGMgAqc+9ebeM9KtPDXxDui9sBGWBRsevWu+UG6Xunj8/LVdzgV+GepTKJCxUsM4xRXq0Wuae8YbzR0orz+fEdjr5aPc4NMk4BqRQ3YEn2rS8K+HtR1+68mziJUH5n7CvYfDHw20uxjVr1ftc/97pivaueYeNWGnX964jtraR2Ptiuy0D4bavdHzLyT7GAMjjOa9jsNMtrVfKjhjUL0+UVLKBsxGMNSeu4LTU8Cvra50q5ktLhSChxUF3bi5VSecV6z8RvDaajYG7tlH2iMZYf368ohLozRvlWjOCDXm1qXK7o9nCYjm0YthHHAdqyuu73NX54DdLhpnb15NNs1ExUMK2vKS3t96gfWsVdnp81nfQz9Ps1tn3AYq077ZGANRtdLtyh5qlPepGSzMN1JQb1OerWWwt02DyOPWqksbG2eboZOFHpSQb9QYHJEGef9qt/R9OOr6rb2EY+TOSfTFN7qKMY7Octkd38H9F/sjwtbGQfv5dxcnvzxUPxJ8IWnihVLMIblM+XJjNdtbxiKIIoAVFAH5VXmjDwA+hr2IRtFI8KcuaTZ8x6r4Y1bTL6SyltJC0Z6jkGivqWK1t50ErxxsT3KiinyeZNzmvDul2OlW6QWMCxJ7V0MQCsMUUULYY2c4kGO9Vrfm9kB6DpRRQwIr//AFD/AFrx74kQRW3iPMKhN/3sd+KKKwrfCdGHfvmTbSP97PNacM0hhGWzmiivPW57fQpX7tHASpwTXOafLJeai0dwxZQeBRRWnQ495nUoBHEAgwBXonwitoSt3OUBkXGD6UUVGF1qmmM0onoDD9zVdwPLAoor2DwyO3kdYgAeKKKKAP/Z" alt="">
+    </div>
+    <nav class="tabs" aria-label="Sekce">
+      <button class="tab active" type="button">Přehled</button>
+      <button class="tab" type="button">Extra</button>
+      <button class="tab" type="button">Karty</button>
+      <button class="tab" type="button">Půjčky</button>
+      <button class="tab" type="button">Spoření</button>
+    </nav>
+    <div class="content home-content">
+      <div class="tariff-group">
+        <button class="tariff-row" type="button"><span>Tarif Komfort</span><span class="chev-r" aria-hidden="true">›</span></button>
+        <div class="accounts-card">
+          <button class="account" type="button" data-nav="ucet" aria-label="Běžný účet, detail">
+            <span class="account-row"><span class="account-name">Běžný účet</span><span class="account-num">122000/0100</span></span>
+            <span class="balance"><span>12 500<span class="dec">,20</span> <span class="cur">Kč</span></span><span class="chev-r" aria-hidden="true">›</span></span>
+          </button>
+          <div class="divider"></div>
+          <div class="account">
+            <div class="account-row"><span class="account-name">Běžný účet 2</span><span class="account-num">326683762/0100</span></div>
+            <div class="balance"><span>48 490<span class="dec">,20</span> <span class="cur">Kč</span></span><span class="chev-r" aria-hidden="true">›</span></div>
+            <div class="curtags">
+              <span class="curtag"><span class="flag cz" aria-hidden="true"></span>40 000,00 Kč</span>
+              <span class="curtag"><span class="flag eu" aria-hidden="true">★</span>334,26 EUR</span>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div class="card">
+        <button class="savings" type="button">
+          <span class="account-row"><span class="account-name">Spoření</span><span class="account-num">326683764/0100</span></span>
+          <span class="balance"><span>11 490<span class="dec">,20</span> <span class="cur">Kč</span></span><span class="chev-r" aria-hidden="true">›</span></span>
+        </button>
+      </div>
+
+      <div class="summary">
+        <div class="summary-head">
+          <div><div class="summary-title">Souhrn za červen</div><div class="summary-sub">Běžný účet</div></div>
+          <span class="chev-r" aria-hidden="true">›</span>
+        </div>
+        <div class="bar"><i style="width:46%"></i></div>
+        <div class="sum-row"><span class="sum-ic" aria-hidden="true">→</span><span class="grow">Výdaje</span><span class="amt">-10 000,00 Kč</span></div>
+        <div class="bar green"><i style="width:100%"></i></div>
+        <div class="sum-row"><span class="sum-ic in" aria-hidden="true">←</span><span class="grow">Příjmy</span><span class="amt in">20 000,00 Kč</span></div>
+        <div class="divider"></div>
+        <div class="diff"><span>Rozdíl</span><span class="amt">10 000,00 Kč</span></div>
+      </div>
+    </div>
+    <div class="toolbar" role="navigation" aria-label="Platby">
+      <button type="button"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg>Nová platba</button>
+      <button type="button"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM20 20h.01M17 20h.01M20 17h.01"/></svg>QR platba</button>
+      <button type="button"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v10M8 9l4 4 4-4M4 17c2.5 2 5.5 3 8 3s5.5-1 8-3"/></svg>Zaplať mi</button>
+    </div>
+  </section>
+
+  <!-- 2. DETAIL ÚČTU -->
+  <section class="screen" id="screen-account" aria-label="Detail účtu">
+    <header class="hdr"><button class="back" type="button" data-back="prehled"><span class="chev">‹</span> Zpět</button></header>
+    <div class="content acct-content">
+      <div class="acct-head">
+        <div class="account-row"><span class="account-name">Běžný účet</span><span class="account-num">122000/0100</span></div>
+        <div class="acct-balance">12 500<span class="dec">,20</span> <span class="cur">Kč</span></div>
       </div>
       <div class="card action-card">
         <button class="navrow" type="button">
-          <span class="icon-red" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg></span>
-          <span class="grow t-body">Detail a správa účtu</span>
+          <span class="icon-red" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <span class="grow">Placení a správa účtu</span>
           <span class="chev-r" aria-hidden="true">›</span>
         </button>
       </div>
-
-      <div class="card card-secondary action-card" id="pendingCard">
-        <button class="navrow" id="openPending" type="button" aria-label="Zobrazit platby k vyřízení">
-          <span class="clock-badge" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </span>
-          <span class="grow t-body" id="pendingLabel">Platby k vyřízení</span>
-          <span class="chev-r" aria-hidden="true">›</span>
-        </button>
-      </div>
-
       <div class="card action-card">
-          <button class="navrow" type="button">
-            <span class="grow t-body">Filtr</span>
-            <span class="icon-red" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>
-          </button>
+        <button class="navrow" type="button" data-nav="filtr" aria-label="Filtr">
+          <span class="grow">Filtr</span>
+          <span class="icon-red" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></svg></span>
+        </button>
       </div>
 
-
-      <h2 class="section-title" data-section="today">Dnes</h2>
-      <div class="card" data-section-card="today">
-        <button class="tx" type="button" data-blocked="1" data-id="albert">
-          <span class="avatar">A<span class="dir" aria-hidden="true">↗</span></span>
+      <h2 class="section-title">Dnes</h2>
+      <div class="card">
+        <button class="tx" type="button" data-nav="detail">
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Albert</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Částka je blokovaná</span>
+            <span class="tx-name">Tesco</span>
+            <span class="tx-sub">Vršovická 3827/11, P…</span>
+            <span class="tx-status">Karetní blokace</span>
           </span>
-          <span class="tx-amount">−842,00 Kč</span>
+          <span class="tx-amount">-2 430,30 Kč</span>
         </button>
-        <button class="tx" type="button" data-blocked="0">
-          <span class="avatar">T<span class="dir" aria-hidden="true">↗</span></span>
+        <button class="tx" type="button">
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir in" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 7 17M7 10v7h7"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Tesco</span>
-            <span class="tx-sub" style="display:block">Vršovická 3827/11, Praha</span>
-          </span>
-          <span class="tx-amount">−2 430,30 Kč</span>
-        </button>
-        <button class="tx" type="button" data-blocked="0">
-          <span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span class="dir in" aria-hidden="true">↙</span></span>
-          <span class="tx-main">
-            <span class="tx-name" style="display:block">Karel Kropáček</span>
-            <span class="tx-sub" style="display:block">Příspěvek na chatu</span>
+            <span class="tx-name">Karel Kropáček</span>
+            <span class="tx-sub">Příspěvek na chatu</span>
           </span>
           <span class="tx-amount in">2 000,00 Kč</span>
         </button>
-        <button class="tx" type="button" data-blocked="1" data-id="shell">
-          <span class="avatar">S<span class="dir" aria-hidden="true">↗</span></span>
+        <button class="tx" type="button">
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir err" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Shell</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Částka je blokovaná</span>
+            <span class="tx-name">Josef Pokorný</span>
+            <span class="tx-sub">Nájem srpen 2022</span>
+            <span class="tx-error">Platba neodešla</span>
           </span>
-          <span class="tx-amount">−1 200,00 Kč</span>
-        </button>
-        <button class="tx" type="button" data-blocked="0">
-          <span class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span class="dir err" aria-hidden="true">✕</span></span>
-          <span class="tx-main">
-            <span class="tx-name" style="display:block">Josef Pokorný</span>
-            <span class="tx-sub" style="display:block">Nájem srpen 2022</span>
-            <span class="tx-error" style="display:block">Platba neodešla</span>
-          </span>
-          <span class="tx-amount">−12 000,00 Kč</span>
+          <span class="tx-amount">-12 000,00 Kč</span>
         </button>
       </div>
 
-      <h2 class="section-title" data-section="yesterday">Včera</h2>
-      <div class="card" data-section-card="yesterday">
-        <button class="tx" type="button" data-blocked="1" data-id="penny">
-          <span class="avatar">P<span class="dir" aria-hidden="true">↗</span></span>
+      <h2 class="section-title">Včera</h2>
+      <div class="card">
+        <button class="tx" type="button">
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 19 18 6M9 6h9v9"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
-            <span class="tx-sub" style="display:block"><span class="clock-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Částka je blokovaná</span>
+            <span class="tx-name">Platba kartou</span>
+            <span class="tx-sub">Platba kartou</span>
           </span>
-          <span class="tx-amount">−316,80 Kč</span>
-        </button>
-        <button class="tx" type="button" data-blocked="0">
-          <span class="avatar">D<span class="dir" aria-hidden="true">↗</span></span>
-          <span class="tx-main">
-            <span class="tx-name" style="display:block">DM drogerie</span>
-            <span class="tx-sub" style="display:block">Platba kartou</span>
-          </span>
-          <span class="tx-amount">−500,00 Kč</span>
-        </button>
-        <button class="tx" type="button" data-blocked="0">
-          <span class="avatar">L<span class="dir" aria-hidden="true">↗</span></span>
-          <span class="tx-main">
-            <span class="tx-name" style="display:block">Lidl</span>
-            <span class="tx-sub" style="display:block">Platba kartou</span>
-          </span>
-          <span class="tx-amount">−1 084,60 Kč</span>
+          <span class="tx-amount">-500,00 Kč</span>
         </button>
       </div>
-      
+      <h2 class="section-title">13. 2.</h2>
+      <div class="card">
+        <button class="tx" type="button">
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 19 18 6M9 6h9v9"/></svg></span></span>
+          <span class="tx-main">
+            <span class="tx-name">Platba kartou</span>
+            <span class="tx-sub">Platba kartou</span>
+          </span>
+          <span class="tx-amount">-1 243,00 Kč</span>
+        </button>
+      </div>
     </div>
-
-    <nav class="toolbar" aria-label="Rychlé akce">
-      <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h13M13 6l6 6-6 6"/></svg>Nová platba</button>
-      <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM20 20h.01"/></svg>QR platba</button>
-      <button type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M15.5 15.5c2.8-.3 4.8 1.2 5.5 4"/></svg>Zaplať mi</button>
-    </nav>
+    <div class="toolbar" role="navigation" aria-label="Platby">
+      <button type="button"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg>Nová platba</button>
+      <button type="button"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM20 20h.01M17 20h.01M20 17h.01"/></svg>QR platba</button>
+      <button type="button"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v10M8 9l4 4 4-4M4 17c2.5 2 5.5 3 8 3s5.5-1 8-3"/></svg>Zaplať mi</button>
+    </div>
   </section>
 
-  <!-- PLATBY K VYŘÍZENÍ -->
-  <section class="screen" id="screen-pending" aria-label="Platby k vyřízení">
-    <header class="hdr"><button class="back" id="pendingBack" type="button" aria-label="Zpět na detail účtu"><span class="chev">‹</span> Zpět</button></header>
-    <div class="content pending-content">
-      <h1 class="t-title pending-title">Platby k vyřízení</h1>
+  <!-- 4. KARETNÍ BLOKACE -->
+  <section class="screen" id="screen-blocks" aria-label="Karetní blokace">
+    <header class="hdr"><button class="back" type="button" data-back="ucet"><span class="chev">‹</span> Zpět</button></header>
+    <div class="content blocks-content">
+      <h1 class="page-title">Karetní blokace</h1>
       <h2 class="section-title">Dnes</h2>
-      <div class="card date-card">
-        <button class="tx" type="button">
-          <span class="avatar">A<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
+      <div class="card">
+        <button class="tx" type="button" data-nav="detail">
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Albert</span>
-            <span class="tx-sub" style="display:block">Platba kartou</span>
-            <span class="tx-status" style="display:block">Částka je blokovaná</span>
+            <span class="tx-name">Tesco</span>
+            <span class="tx-sub">Vršovická 3827/11, P…</span>
+            <span class="tx-status">Karetní blokace</span>
           </span>
-          <span class="tx-amount">−842,00 Kč</span>
+          <span class="tx-amount">-2 430,30 Kč</span>
         </button>
         <button class="tx" type="button">
-          <span class="avatar">S<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Shell</span>
-            <span class="tx-sub" style="display:block">Platba kartou</span>
-            <span class="tx-status" style="display:block">Částka je blokovaná</span>
+            <span class="tx-name">IKEA</span>
+            <span class="tx-status">Karetní blokace</span>
           </span>
-          <span class="tx-amount">−1 200,00 Kč</span>
+          <span class="tx-amount">-10 982,30 Kč</span>
         </button>
         <button class="tx" type="button">
-          <span class="avatar">J<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Jan Novák</span>
-            <span class="tx-sub" style="display:block">Platba z účtu</span>
-            <span class="tx-status" style="display:block">Připraveno k odeslání</span>
+            <span class="tx-name">Decathlon</span>
+            <span class="tx-status">Karetní blokace</span>
           </span>
-          <span class="tx-amount">−2 500,00 Kč</span>
+          <span class="tx-amount">-1 093,10 Kč</span>
         </button>
       </div>
       <h2 class="section-title">Včera</h2>
-      <div class="card date-card">
+      <div class="card">
         <button class="tx" type="button">
-          <span class="avatar">P<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
+          <span class="avatar"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><span class="dir" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></span>
           <span class="tx-main">
-            <span class="tx-name" style="display:block">Penny Na Žižkově 973</span>
-            <span class="tx-sub" style="display:block">Platba kartou</span>
-            <span class="tx-status" style="display:block">Částka je blokovaná</span>
+            <span class="tx-name">McDonalds</span>
+            <span class="tx-sub">Platba kartou</span>
           </span>
-          <span class="tx-amount">−316,80 Kč</span>
-        </button>
-      </div>
-      <h2 class="section-title">19. 12.</h2>
-      <div class="card date-card">
-        <button class="tx" type="button">
-          <span class="avatar">E<span class="dir clock-dir" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></span>
-          <span class="tx-main">
-            <span class="tx-name" style="display:block">Elektřina – záloha</span>
-            <span class="tx-sub" style="display:block">Trvalý příkaz</span>
-            <span class="tx-status" style="display:block">Odejde 19. 12.</span>
-          </span>
-          <span class="tx-amount">−1 850,00 Kč</span>
+          <span class="tx-amount">-89,00 Kč</span>
         </button>
       </div>
     </div>
   </section>
 
+  <!-- 5. DETAIL PLATBY -->
+  <section class="screen" id="screen-detail" aria-label="Detail platby kartou">
+    <header class="hdr">
+      <button class="back" type="button" data-back="blokace"><span class="chev">‹</span> Zpět</button>
+      <div class="hdr-title">Platba kartou</div>
+    </header>
+    <div class="content detail-content">
+      <div class="card hero">
+        <div class="hero-avatar">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.4 7-5.4s5.6 1.8 7 5.4"/></svg>
+          <span class="dir" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span>
+        </div>
+        <div class="hero-name">Tesco</div>
+        <div class="hero-amount">-2 430,30 Kč</div>
+        <div class="hero-date">Pátek 18. 12. 2026</div>
+      </div>
+      <div class="card">
+        <div class="info-row"><div class="info-label">Čeká na zaúčtování do</div><div class="info-value">23. 12. 2026</div></div>
+        <div class="info-row"><div class="info-label">Z účtu</div><div class="info-value">Běžný účet<br>122000/0100</div></div>
+        <div class="info-row"><div class="info-label">Číslo karty</div><div class="info-value">5623 82** **** 9678</div></div>
+        <div class="info-row"><div class="info-label">Sekvenční číslo karty</div><div class="info-value">87564456</div></div>
+        <div class="info-row"><div class="info-label">ID platby</div><div class="info-value">JHGS785SD87SD</div></div>
+        <div class="info-row"><div class="info-label">Kategorie</div><div class="info-value">Jídlo a pití</div></div>
+      </div>
+    </div>
+    <button class="confirm-bar" type="button">
+      <span>Potvrzení</span>
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 16.5c1-2.5 2.5-3.5 5-3.5"/></svg>
+    </button>
+  </section>
 </main>
 
-<aside class="side" aria-label="Vysvětlení návrhu">
-  <h1>Platby k vyřízení</h1>
-  <p>Obecnější přehled plateb, které ještě nejsou dokončené: blokované platby kartou i zadané platby, které ještě neodešly.</p>
-  <ul>
-    <li><strong>Kartička „Platby k vyřízení“</strong> pod „Detail a správa účtu“, jen nadpis s počtem plateb v závorce, bez částky a podnadpisu; zobrazí se jen při nenulovém počtu.</li>
-    <li>Klepnutí otevře samostatnou stránku se seznamem a šipkou zpět, historie účtu se nepřefiltruje.</li>
-    <li>Na stránce jsou platby seskupené podle data v bílých kartičkách, typ rozlišuje stavový text.</li>
-    <li>U transakcí v historii zůstává standardní text „Částka je blokovaná“ bez výrazného štítku.</li>
-  </ul>
-  <div class="note">
-    <strong>Co vyzkoušet:</strong>
-    <p>1. Klepněte na kartičku „Platby k vyřízení“.<br>2. Vraťte se šipkou zpět.</p>
+<!-- 3. BOTTOM SHEET -->
+<div class="sheet-wrap" id="sheet" aria-hidden="true">
+  <div class="sheet-overlay" id="sheetOverlay"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Zobrazit platby">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">Zobrazit platby</div>
+      <button class="sheet-close" type="button" id="sheetClose" aria-label="Zavřít">✕</button>
+    </div>
+    <button class="sheet-row" type="button">
+      <span class="icon-red" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
+      <span class="grow">Podrobné hledání</span><span class="chev-r" aria-hidden="true">›</span>
+    </button>
+    <button class="sheet-row" type="button">
+      <span class="icon-red" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3 4.5 7v5c0 4.6 3.2 7.7 7.5 9 4.3-1.3 7.5-4.4 7.5-9V7z"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span>
+      <span class="grow">Neúspěšné</span><span class="chev-r" aria-hidden="true">›</span>
+    </button>
+    <button class="sheet-row" type="button">
+      <span class="icon-red" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M4 11h16M8 3v5M16 3v5"/></svg></span>
+      <span class="grow">Budoucí</span><span class="chev-r" aria-hidden="true">›</span>
+    </button>
+    <button class="sheet-row" type="button" data-nav="blokace">
+      <span class="icon-red" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/></svg></span>
+      <span class="grow">Karetní blokace</span><span class="chev-r" aria-hidden="true">›</span>
+    </button>
   </div>
-</aside>
 </div>
 
 <script>
 (function(){
-  function showScreen(id){
-    document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  var routes={prehled:'screen-home',ucet:'screen-account',filtr:'screen-account',blokace:'screen-blocks',detail:'screen-detail'};
+  var parents={ucet:'prehled',filtr:'ucet',blokace:'ucet',detail:'blokace'};
+  function current(){var h=location.hash.replace('#','');return routes[h]?h:'prehled';}
+  function render(){
+    var h=current();
+    Object.keys(routes).forEach(function(k){
+      var el=document.getElementById(routes[k]);
+      if(el)el.classList.toggle('active',routes[k]===routes[h]);
+    });
+    var sheet=document.getElementById('sheet');
+    var open=h==='filtr';
+    sheet.classList.toggle('open',open);
+    sheet.setAttribute('aria-hidden',open?'false':'true');
+    document.title=h==='blokace'?'Karetní blokace':h==='detail'?'Platba kartou':h==='ucet'||h==='filtr'?'Detail účtu':'Přehled';
+  }
+  function depth(){return (history.state&&history.state.depth)||0;}
+  function go(h){
+    if(current()===h){render();return;}
+    if(current()==='filtr'&&h==='blokace'){history.replaceState({depth:depth()},'', '#'+h);}
+    else{history.pushState({depth:depth()+1},'', '#'+h);}
+    render();
     window.scrollTo(0,0);
-    var phone=document.querySelector('.phone'); if(phone) phone.scrollTop=0;
+    var phone=document.querySelector('.phone');if(phone)phone.scrollTop=0;
   }
-  function go(id,hash,push){
-    showScreen(id);
-    if(push) history.pushState({screen:id},'',hash);
+  function back(parent){
+    if(depth()>0){history.back();}
+    else{history.replaceState({depth:0},'', '#'+parent);render();window.scrollTo(0,0);}
   }
-  var pendingCount=document.querySelectorAll('#screen-pending .tx').length;
-  var pendingCard=document.getElementById('pendingCard');
-  if(pendingCount>0){
-    document.getElementById('pendingLabel').textContent='Platby k vyřízení ('+pendingCount+')';
-    document.getElementById('openPending').setAttribute('aria-label','Zobrazit platby k vyřízení, '+pendingCount+' plateb');
-  } else {
-    pendingCard.classList.add('hidden');
-  }
-  document.getElementById('openPending').addEventListener('click',function(){go('screen-pending','#platby-k-vyrizeni',true);});
-  document.getElementById('pendingBack').addEventListener('click',function(){
-    if(history.state && history.state.screen==='screen-pending') history.back();
-    else go('screen-account','#ucet',true);
+  document.querySelectorAll('[data-nav]').forEach(function(el){
+    el.addEventListener('click',function(){go(el.getAttribute('data-nav'));});
   });
-  window.addEventListener('popstate',function(e){
-    var id=(e.state&&e.state.screen)||(location.hash==='#platby-k-vyrizeni'?'screen-pending':'screen-account');
-    showScreen(id);
+  document.querySelectorAll('[data-back]').forEach(function(el){
+    el.addEventListener('click',function(){back(el.getAttribute('data-back'));});
   });
-  // Obnova obrazovky z URL hash při refresh
-  (function(){
-    var pending=location.hash==='#platby-k-vyrizeni';
-    showScreen(pending?'screen-pending':'screen-account');
-    history.replaceState({screen:pending?'screen-pending':'screen-account'},'',pending?'#platby-k-vyrizeni':(location.hash||'#ucet'));
-  })();
+  document.getElementById('sheetClose').addEventListener('click',function(){back('ucet');});
+  document.getElementById('sheetOverlay').addEventListener('click',function(){back('ucet');});
+  window.addEventListener('popstate',render);
+  if(!location.hash||!routes[location.hash.replace('#','')]){
+    history.replaceState({depth:0},'', '#prehled');
+  }else if(!history.state||typeof history.state.depth!=='number'){
+    history.replaceState({depth:0},'', location.hash);
+  }
+  render();
 })();
 </script>
 </body>
